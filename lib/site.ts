@@ -6,13 +6,14 @@ export const siteConfig = {
   tagline: "Empowering safe workplaces",
   description:
     "Practical occupational safety, first aid, fire safety, and rigging training for individuals and organizations in Rwanda.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kigalisafetyacademy.rw",
-  email: "info@kigalisafetyacademy.rw",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kigalisafetyacademy.com",
+  email: "kigalisafetyacademy@gmail.com",
   phone: "+250 788 000 000",
   phoneHref: "+250788000000",
   address: "Kacyiru, Gasabo District, Kigali, Rwanda",
   hours: "Monday–Friday, 08:00–17:00 CAT",
   founded: "2020",
+  learnersTrained: "500+",
   socials: [
     { label: "Facebook", href: "/contact" },
     { label: "X", href: "/contact" },
@@ -116,6 +117,7 @@ export const navigation: NavItem[] = [
           { label: "About us", href: "/about" },
           { label: "Our approach", href: "/about#approach" },
           { label: "Our instructors", href: "/about#instructors" },
+          { label: "Academy gallery", href: "/gallery" },
           { label: "Learning partnerships", href: "/partnerships" },
         ],
       },
@@ -165,6 +167,7 @@ export const footerGroups: NavGroup[] = [
     links: [
       { label: "About us", href: "/about" },
       { label: "Instructors", href: "/about#instructors" },
+      { label: "Academy gallery", href: "/gallery" },
       { label: "Partnerships", href: "/partnerships" },
       { label: "Contact", href: "/contact" },
     ],

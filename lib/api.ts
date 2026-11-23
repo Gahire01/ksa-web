@@ -4,11 +4,13 @@ import { events } from "@/lib/data/events";
 import { safetyAlerts } from "@/lib/data/alerts";
 import { resources } from "@/lib/data/resources";
 import { faqs, instructors } from "@/lib/data/site-content";
+import { seedGalleryPhotos } from "@/lib/data/gallery";
 import { siteConfig } from "@/lib/site";
 import type {
   Course,
   EventItem,
   FormResult,
+  GalleryPhoto,
   Program,
   ResourceArticle,
   SafetyAlert,
@@ -149,13 +151,16 @@ export async function getFaqGroups() {
 
 export async function getSiteStats(): Promise<SiteStat[]> {
   const upcoming = await getUpcomingEvents();
-  const activeAlerts = await getActiveAlerts();
   return [
+    { label: "Learners trained", value: siteConfig.learnersTrained, detail: "Individuals and teams across Rwanda" },
     { label: "Core courses", value: String(courses.length), detail: "Focused, practical safety topics" },
     { label: "Training programs", value: String(programs.length), detail: "Pathways for teams and individuals" },
     { label: "Upcoming events", value: String(upcoming.length), detail: "Workshops, webinars, and drills" },
-    { label: "Safety alerts", value: String(activeAlerts.length), detail: "Timely guidance from our safety desk" },
   ];
+}
+
+export async function getGalleryHighlights(limit = 4): Promise<GalleryPhoto[]> {
+  return seedGalleryPhotos.slice(0, limit);
 }
 
 export async function getCourseCategories() {

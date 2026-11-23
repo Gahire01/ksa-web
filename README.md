@@ -1,14 +1,18 @@
 # Kigali Safety Academy — Website
 
-A multi-page Next.js 15 website for Kigali Safety Academy. The site covers the public training catalogue, course and program detail pages, upcoming events, safety alerts, a resource library, account previews, and supporting business pages.
+A multi-page Next.js 15 website for Kigali Safety Academy, the practical occupational safety, first aid, fire safety, and rigging training provider in Kigali, Rwanda.
 
-The front end is complete and passes a production build. All data currently comes from a typed seed layer, and every form already posts to a Next.js API route. When a real backend is available, replace the functions in `lib/api.ts` and the route handlers under `app/api/` — the pages and components do not need to change.
+- Production URL: [https://kigalisafetyacademy.com](https://kigalisafetyacademy.com)
+- Contact email: [kigalisafetyacademy@gmail.com](mailto:kigalisafetyacademy@gmail.com)
+- Positioning: **500+ learners trained** and **Kigali Safety Academy – Empowering Safe Workplaces.**
+
+The public site covers the training catalogue, course and program detail pages, events, safety alerts, the resource library, organisation training, partnerships, student support, and contact pages. Courses, programs, events, alerts, resources, instructors, and FAQs still come from the typed seed layer in `lib/data/`. The academy gallery is backed by Neon PostgreSQL and has a private admin area at `/admin/gallery`.
 
 ## Pages and routes
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Homepage with featured training, upcoming events, and active safety alerts |
+| `/` | Homepage with the owner-requested hero benefits, 500+ learner stat, featured training, events, alerts, resources, and a gallery preview |
 | `/courses` | Searchable/filterable course catalogue |
 | `/courses/[slug]` | Course detail, modules, outcomes, audience, related courses |
 | `/programs` | Structured training programs |
@@ -19,8 +23,9 @@ The front end is complete and passes a production build. All data currently come
 | `/alerts/[slug]` | Full alert guidance and action checklist |
 | `/resources` | Safety library with featured article |
 | `/resources/[slug]` | Full article |
+| `/gallery` | Public academy gallery: curated photos plus published admin uploads, category filters, and lightbox |
 | `/about` | Mission, values, approach, instructors |
-| `/business` | Team and organization training + inquiry form |
+| `/business` | Team and organisation training + inquiry form |
 | `/partnerships` | Learning partnership information + inquiry form |
 | `/students` | Student hub with quick links and updates |
 | `/verify` | Certificate verification (backend-ready) |
@@ -28,13 +33,19 @@ The front end is complete and passes a production build. All data currently come
 | `/faq` | Grouped FAQ accordion |
 | `/login`, `/register` | Account previews (backend-ready) |
 | `/privacy`, `/terms` | Privacy information and terms |
-| `/sitemap.xml`, `/robots.txt` | SEO routes |
-| `/api/*` | Form/API endpoints ready for backend replacement |
+| `/admin` | Redirects to the gallery admin |
+| `/admin/gallery` | Private gallery management (noindex) |
+| `/sitemap.xml`, `/robots.txt` | SEO routes (`/admin/` and `/api/` excluded from indexing) |
+| `/api/*` | Form, auth, verification, and gallery endpoints |
+
+The site-wide safety-alert strip above the header has been removed at the owner's request. Safety alerts remain available through the alerts pages, homepage alert cards, navigation, and footer.
 
 ## Run locally
 
 ```bash
 npm install
+cp .env.example .env.local
+# Fill in DATABASE_URL, GALLERY_ADMIN_PASSWORD, and GALLERY_SESSION_SECRET.
 npm run dev
 ```
 
@@ -45,63 +56,104 @@ npm run build
 npm run start
 ```
 
-`npm run typecheck` runs TypeScript without emitting files.
+The production server listens on port 3000. `npm run typecheck` runs TypeScript without emitting files. The repository uses **npm**; `package-lock.json` is the only lockfile.
+
+### Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL for canonical links, Open Graph, sitemap, and robots. Defaults to `https://kigalisafetyacademy.com`. |
+| `DATABASE_URL` | Neon/PostgreSQL connection string. Required for gallery persistence and the admin area. |
+| `GALLERY_ADMIN_PASSWORD` | Password for `/admin/gallery`. Use a long, unique value. |
+| `GALLERY_SESSION_SECRET` | Random secret used to sign the gallery admin session cookie. Keep it separate from the password. |
+| `CONTACT_TO_EMAIL` | Optional future destination for contact-form delivery. The form is still backend-ready. |
+
+Keep real values in `.env.local` locally and in the hosting provider's environment settings in production. `.env.local` is git-ignored; never commit real credentials. The database URL that was previously committed to `.env.example` is still in git history, so rotate that Neon password before launch and update local/deployment settings.
+
+## Academy gallery and admin
+
+The public `/gallery` page combines six curated academy images from `lib/data/gallery.ts` with photos published through the admin. New uploads appear first. Curated photos are removed from the public page only by editing that seed file.
+
+### Admin workflow
+
+1. Open `/admin/gallery`.
+2. Sign in with `GALLERY_ADMIN_PASSWORD`.
+3. Choose a JPEG, PNG, or WebP photo. The browser resizes it to a maximum of 1600px and re-encodes it as JPEG before upload.
+4. Add a title, category, optional caption, and optional alt text. Publish immediately or save as a draft.
+5. Use the uploaded-photo list to publish/unpublish or delete an item.
+
+Upload behaviour and limits:
+
+- The API accepts base64 JPEG/PNG/WebP images up to 4 MB after browser processing.
+- Images are stored as text in the Neon `gallery_photos` table and served through `/api/gallery/items/[id]/image`.
+- The table and its published/date index are created automatically on first use. The database role must be allowed to create tables and indexes.
+- Uploads are limited to 120 items in the admin list and 120 published items on the public gallery.
+- If the database is unavailable, the public gallery falls back to the six curated images and the admin shows a configuration error.
+
+### Admin security
+
+- The admin password is compared with a timing-safe HMAC check.
+- A successful login sets an httpOnly, SameSite=Strict, HMAC-signed cookie for eight hours. The cookie is `Secure` in production, so gallery administration must run over HTTPS.
+- Login attempts are rate-limited in memory (eight attempts per ten minutes per client). For multi-instance deployments, add a shared rate-limit store.
+- Signing out clears the cookie. Changing `GALLERY_SESSION_SECRET` invalidates all existing admin sessions.
+- The admin page and gallery API routes run on the Node.js runtime; do not deploy them to an edge-only runtime.
+- `/admin/` is excluded in `robots.txt` and the admin page sends `noindex` metadata.
 
 ## Architecture
 
 ```
-app/                  Route handlers, pages, metadata, sitemap, robots
+app/                  Pages, route handlers, metadata, sitemap, robots
+  admin/              Private gallery admin pages
+  api/gallery/        Login, logout, upload, publish/delete, and image routes
+  gallery/            Public gallery page
 components/           Shared server and client components
 lib/
-  types.ts            Domain types used by pages and API stubs
-  site.ts             Site config, navigation, footer links
-  api.ts              Data access + form submission layer (replace for backend)
+  types.ts            Domain types used by pages and API routes
+  site.ts             Site config, navigation, footer links, learner count
+  api.ts              Seed-backed data access + form submission layer
+  gallery.ts          Neon schema, public/admin gallery reads, uploads, deletes
+  gallery-auth.ts     Admin password check and signed session cookie
   client.ts           Small client-side POST helper
   format.ts           Date formatting helpers
   validation.ts       Shared form validation helpers
-  data/               Typed seed content (courses, programs, events, alerts, resources, FAQs)
+  data/               Typed seed content and curated gallery images
 public/assets/        Logo and locally stored training photographs
 ```
 
-- Server components read data through `lib/api.ts`; the seed arrays are never imported by pages directly.
-- Interactive pieces (menus, filters, forms, dismissible notices) are the only client components.
+- Server components read seed content through `lib/api.ts` and gallery content through `lib/gallery.ts`.
+- Interactive pieces (menus, filters, forms, lightbox, admin tools, dismissible notices) are the only client components.
 - Forms post JSON to `/api/contact`, `/api/newsletter`, `/api/events/[slug]/register`, `/api/auth/*`, and `/api/verify`.
-- Route handlers validate input and currently return a clearly labelled preview response. Replace the handler body / `lib/api.ts` submission function with your real service.
-- Dismissible notices and alert banners use browser `localStorage` only.
-
-## Backend integration checklist
-
-1. Set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) for canonical URLs, Open Graph, sitemap, and robots.
-2. Replace `app/api/contact/route.ts` and `subscribeToUpdates()` with email/CRM delivery.
-3. Replace the auth preview handlers with real sessions (httpOnly cookies) and connect `/login`, `/register`, `/students`.
-4. Replace event registration/`registerForEvent()` with your event or ticketing service.
-5. Replace certificate verification with the certificate registry lookup.
-6. Replace the read functions in `lib/api.ts` with database or API calls. Keep the exported function signatures; pages will continue to work.
-7. Remove the preview notes from forms after real services are connected.
-8. Update placeholder content: contact phone/email, instructor names, dates, prices, and event details in `lib/data/`.
+- Route handlers validate input and return a clearly labelled preview response where an external service is not connected yet.
+- Gallery endpoints: `POST /api/gallery/admin/login`, `POST /api/gallery/admin/logout`, `POST /api/gallery/items`, `PATCH|DELETE /api/gallery/items/[id]`, and `GET /api/gallery/items/[id]/image`.
 
 ## Deployment
 
-The site builds cleanly with `npm run build` and can be deployed to Vercel, a Node host, or a container.
+The site builds with `npm run build` and runs on Vercel, a Node host, or a container.
 
-- Vercel: import the repository and set `NEXT_PUBLIC_SITE_URL` to the production URL.
-- Node host: run `npm ci && npm run build && npm run start`.
-- Do not deploy with placeholder contact details or preview wording if the site is intended to accept real inquiries.
-- Choose one package manager before wiring CI or deployment. The repository currently contains both `package-lock.json` and `pnpm-lock.yaml`; delete the one you do not use so installs are reproducible.
+- Vercel: import the repository and set `NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `GALLERY_ADMIN_PASSWORD`, `GALLERY_SESSION_SECRET`, and optionally `CONTACT_TO_EMAIL` in the project environment.
+- Node host: run `npm ci && npm run build && npm run start` behind HTTPS. The start script listens on `0.0.0.0:3000`.
+- The gallery requires a reachable PostgreSQL database and the Node.js runtime. The schema is created automatically.
+- Use HTTPS in production so the admin session cookie is sent. Access the admin only over the production domain after deployment.
+- `npm audit` is currently clean. Dependencies are pinned so the production build is reproducible.
+- Set up database backups and monitor Neon storage as gallery uploads accumulate.
+- Rotate the Neon password that appeared in earlier commits, then update `.env.local` and the host's environment variables.
 
 ## Content maintenance
 
-- Add/edit courses: `lib/data/courses.ts`
+- Courses: `lib/data/courses.ts`
 - Programs: `lib/data/programs.ts`
 - Events: `lib/data/events.ts`
 - Alerts: `lib/data/alerts.ts`
 - Articles: `lib/data/resources.ts`
 - Instructors + FAQs: `lib/data/site-content.ts`
-- Navigation/footer: `lib/site.ts`
+- Curated gallery images: `lib/data/gallery.ts`
+- Navigation/footer/email/learner count: `lib/site.ts`
 
-Seed dates are ISO strings (`YYYY-MM-DD`). Upcoming vs. past events and active alerts are derived in `lib/api.ts`, so the site stays current without manual updates.
+Seed dates are ISO strings (`YYYY-MM-DD`). Upcoming versus past events and active alerts are derived in `lib/api.ts`, so the site stays current without manual list reordering. New gallery photos are managed at `/admin/gallery` and do not require a code change.
 
 ## Notes
 
-- The supplied logo is used as provided. Several training photographs remain sourced from the public reference page for this class exercise; follow your instructor's rules for attribution and reuse of third-party imagery.
-- Team names, contact details, prices, and dates are sample content and should be confirmed before launch.
+- The **500+ learners trained** figure and the homepage headline, benefit bullets, and tagline were supplied by the site owner.
+- The public email is `kigalisafetyacademy@gmail.com`. The phone number, street address details, instructor profiles, event dates/prices, and some seed content still need owner confirmation before launch.
+- The supplied logo is used as provided. Confirm rights and attribution for training photography stored in `public/assets/` and uploaded through the gallery.
+- Get consent before publishing a photo that shows a recognisable learner.

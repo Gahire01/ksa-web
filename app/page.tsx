@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getActiveAlerts, getCourses, getPrograms, getResources, getSiteStats, getUpcomingEvents } from "@/lib/api";
+import { getActiveAlerts, getCourses, getGalleryHighlights, getPrograms, getResources, getSiteStats, getUpcomingEvents } from "@/lib/api";
 import EventCard from "@/components/EventCard";
 import AlertCard from "@/components/AlertCard";
 import SectionHead from "@/components/SectionHead";
@@ -20,9 +20,28 @@ const learnerBenefits = [
   { title: "Safer workplaces", text: "Share useful safety knowledge with colleagues and support a stronger culture of prevention." },
 ];
 
-function Check({ children }: { children: React.ReactNode }) {
-  return <li className="hero-point"><span aria-hidden="true">✓</span>{children}</li>;
-}
+const heroPoints = [
+  {
+    title: "Gain Practical Safety Knowledge",
+    detail: "Develop skills to identify hazards, prevent accidents, and promote safer workplaces.",
+  },
+  {
+    title: "Learn Online At Your Own Pace",
+    detail: "Access flexible learning opportunities that fit your schedule.",
+  },
+  {
+    title: "Participate In Practical Workshops And Webinars",
+    detail: "Strengthen your knowledge through interactive sessions, demonstrations, and practical drills.",
+  },
+  {
+    title: "Stay Informed",
+    detail: "Access relevant safety alerts, updates, and professional guidance.",
+  },
+  {
+    title: "Flexible Training For Individuals And Organisations",
+    detail: "Find suitable training programmes to meet your personal or workplace safety needs.",
+  },
+];
 
 function FeatureCard({ icon, title, children, link }: { icon: string; title: string; children: React.ReactNode; link: string }) {
   return (
@@ -56,13 +75,14 @@ function ListPanel({ title, entries, id, cta, ctaHref }: { title: string; entrie
 }
 
 export default async function HomePage() {
-  const [courses, programs, upcomingEvents, alerts, resources, stats] = await Promise.all([
+  const [courses, programs, upcomingEvents, alerts, resources, stats, galleryHighlights] = await Promise.all([
     getCourses(),
     getPrograms(),
     getUpcomingEvents(3),
     getActiveAlerts(3),
     getResources(3),
     getSiteStats(),
+    getGalleryHighlights(4),
   ]);
 
   const recommended = courses.filter((course: Course) => course.recommended);
@@ -73,14 +93,16 @@ export default async function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-shade" />
         <div className="site-container hero-content">
-          <h1 id="hero-title">Kigali Safety Academy Makes Training Easy!</h1>
-          <ul>
-            <Check>Build practical occupational safety knowledge.</Check>
-            <Check>Study online at your own pace.</Check>
-            <Check>Join workshops, webinars, and practical drills.</Check>
-            <Check>Follow current safety alerts and guidance.</Check>
-            <Check>Training options for individuals and teams.</Check>
+          <h1 id="hero-title">Kigali Safety Academy Makes Safety Training Easy!</h1>
+          <ul className="hero-points">
+            {heroPoints.map((point) => (
+              <li className="hero-point" key={point.title}>
+                <span className="hero-check" aria-hidden="true">✓</span>
+                <span className="hero-point-copy"><strong>{point.title}</strong> – {point.detail}</span>
+              </li>
+            ))}
           </ul>
+          <p className="hero-tagline">Kigali Safety Academy – Empowering Safe Workplaces.</p>
           <div className="hero-actions">
             <Link className="button button-orange" href="/register"><small>Get Started!</small>Register Now</Link>
             <Link className="button button-blue" href="/programs"><small>View Our</small>Programs</Link>
@@ -199,6 +221,24 @@ export default async function HomePage() {
         />
         <div className="alert-grid">
           {alerts.map((alert) => <AlertCard key={alert.slug} alert={alert} compact />)}
+        </div>
+      </section>
+
+      <section className="site-container home-gallery-section" aria-labelledby="home-gallery-title">
+        <SectionHead
+          eyebrow="ACADEMY GALLERY"
+          title="Inside our training sessions"
+          intro="A look at the practical learning, workshops, and drills happening with our academy team."
+          id="home-gallery-title"
+          action={<Link className="outline-button" href="/gallery">View the gallery</Link>}
+        />
+        <div className="home-gallery-grid">
+          {galleryHighlights.map((photo) => (
+            <Link href="/gallery" className="home-gallery-tile" key={photo.id}>
+              <img src={photo.imageUrl} alt={photo.altText} loading="lazy" />
+              <span>{photo.title}</span>
+            </Link>
+          ))}
         </div>
       </section>
 

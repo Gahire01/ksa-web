@@ -110,7 +110,26 @@ export interface SiteStat {
   detail: string;
 }
 
+export interface GalleryPhoto {
+  id: string;
+  title: string;
+  caption: string;
+  category: string;
+  altText: string;
+  imageUrl: string;
+  source: "academy" | "upload";
+}
+
+export interface GalleryAdminItem extends GalleryPhoto {
+  published: boolean;
+  createdAt: string;
+}
+
 export interface FormResult {
   ok: boolean;
   message: string;
+}
+
+export interface GalleryFormResult extends FormResult {
+  item?: GalleryAdminItem;
 }

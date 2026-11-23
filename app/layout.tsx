@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import CookieNotice from "@/components/CookieNotice";
-import AlertBanner from "@/components/AlertBanner";
-import { getActiveAlerts } from "@/lib/api";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -14,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Kigali Safety Academy",
   },
   description:
-    "Explore practical occupational safety, first aid, fire safety, and rigging training with Kigali Safety Academy. Courses, workshops, events, and safety alerts for safer workplaces.",
+    "Practical occupational safety, first aid, fire safety, and rigging training for individuals and organisations. Join 500+ learners building safer workplaces with Kigali Safety Academy.",
   applicationName: siteConfig.name,
   keywords: [
     "Kigali safety training",
@@ -57,15 +55,29 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const activeAlerts = await getActiveAlerts(1);
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: siteConfig.name,
+  url: siteConfig.siteUrl,
+  email: siteConfig.email,
+  telephone: siteConfig.phone,
+  description: siteConfig.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kigali",
+    addressRegion: "Kigali",
+    addressCountry: "RW",
+  },
+};
 
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body id="top">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <SiteHeader />
-        {activeAlerts[0] ? <AlertBanner alert={activeAlerts[0]} /> : null}
         <div id="main-content" tabIndex={-1}>{children}</div>
         <SiteFooter />
         <CookieNotice />

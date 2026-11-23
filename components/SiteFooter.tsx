@@ -23,6 +23,7 @@ export default function SiteFooter() {
           <ul className="footer-contact-list">
             <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
             <li><a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a></li>
+            <li><a href={siteConfig.siteUrl}>{siteConfig.siteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a></li>
             <li>{siteConfig.address}</li>
             <li>{siteConfig.hours}</li>
           </ul>

@@ -5,6 +5,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import EventRegistrationForm from "@/components/EventRegistrationForm";
 import { formatEventDate, getDateParts, isUpcoming } from "@/lib/format";
 import { getEvent, getAllEvents, getUpcomingEvents } from "@/lib/api";
+import { siteConfig } from "@/lib/site";
 
 export async function generateStaticParams() {
   const events = await getAllEvents();
@@ -52,7 +53,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
           : "https://schema.org/OfflineEventAttendanceMode",
     location:
       event.format === "Online"
-        ? { "@type": "VirtualLocation", url: "https://kigalisafetyacademy.rw/events" }
+        ? { "@type": "VirtualLocation", url: `${siteConfig.siteUrl.replace(/\/$/, "")}/events` }
         : { "@type": "Place", name: event.location, address: "Kigali, Rwanda" },
     organizer: { "@type": "Organization", name: "Kigali Safety Academy" },
     offers: event.registrationOpen

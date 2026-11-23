@@ -53,7 +53,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2>4. Cookies and local storage</h2>
-            <p>This website uses a small amount of browser storage to remember whether you have dismissed the cookie notice or a safety-alert banner. These preferences are stored locally in your browser and are not used for advertising.</p>
+            <p>This website uses a small amount of browser storage to remember whether you have dismissed the cookie notice. The private gallery admin area also sets a necessary sign-in cookie when an authorised team member signs in. These preferences are stored locally in your browser and are not used for advertising.</p>
             <p>Hosting providers may use strictly necessary cookies or similar technology to deliver the site securely. If analytics or additional cookies are introduced, this notice will be updated and any required choices will be provided.</p>
           </section>
 

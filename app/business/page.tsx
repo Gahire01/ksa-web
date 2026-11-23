@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactForm from "@/components/ContactForm";
 import { getSiteStats } from "@/lib/api";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Business Training",
@@ -133,7 +134,7 @@ export default async function BusinessPage() {
             <h2 id="inquiry-title">Tell us about your team</h2>
             <p>Include the work your team does, the number of learners, and any preferred dates. The academy team will reply with a practical option.</p>
             <ul className="contact-mini-list">
-              <li><strong>Email:</strong> info@kigalisafetyacademy.rw</li>
+              <li><strong>Email:</strong> {siteConfig.email}</li>
               <li><strong>Phone:</strong> +250 788 000 000</li>
               <li><strong>Hours:</strong> Monday–Friday, 08:00–17:00 CAT</li>
             </ul>

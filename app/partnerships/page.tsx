@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactForm from "@/components/ContactForm";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Learning Partnerships",
@@ -101,7 +102,7 @@ export default function PartnershipsPage() {
             <span className="eyebrow">PARTNERSHIP INQUIRY</span>
             <h2 id="partnership-form-title">Let's explore the idea</h2>
             <p>Tell us about your organization and what you would like to make possible. There is no obligation and no fixed template.</p>
-            <p className="form-note">You can also email info@kigalisafetyacademy.rw with a short introduction.</p>
+            <p className="form-note">You can also email {siteConfig.email} with a short introduction.</p>
           </div>
           <ContactForm
             defaultTopic="Learning partnership"
