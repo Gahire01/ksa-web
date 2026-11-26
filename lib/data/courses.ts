@@ -11,7 +11,7 @@ export const courses: Course[] = [
     duration: "8 hours · self-paced",
     level: "Intermediate",
     delivery: "Online, self-paced",
-    image: "/assets/index-slider-7.jpg",
+    image: "/photos/eco-park-group.webp",
     modules: [
       "Site hazard identification and risk assessment",
       "Safety plans, method statements, and permits",
@@ -42,7 +42,7 @@ export const courses: Course[] = [
     duration: "10 hours · self-paced",
     level: "Beginner",
     delivery: "Online, self-paced",
-    image: "/assets/index-slider-1.jpg",
+    image: "/photos/classroom-session.webp",
     modules: [
       "OSH fundamentals and employer duties",
       "Hazard identification and risk assessment",
@@ -73,7 +73,7 @@ export const courses: Course[] = [
     duration: "6 hours · self-paced",
     level: "Beginner",
     delivery: "Online with optional practical session",
-    image: "/assets/index-slider-11.jpg",
+    image: "/photos/classroom-group.webp",
     modules: [
       "Scene assessment and emergency communication",
       "CPR and AED awareness",
@@ -104,7 +104,7 @@ export const courses: Course[] = [
     duration: "5 hours · self-paced",
     level: "Beginner",
     delivery: "Online with optional practical session",
-    image: "/assets/index-slider-2.jpg",
+    image: "/photos/outdoor-training-group.webp",
     modules: [
       "How fire starts, spreads, and is extinguished",
       "Fire classes and extinguisher types",
@@ -135,7 +135,7 @@ export const courses: Course[] = [
     duration: "8 hours · self-paced",
     level: "Intermediate",
     delivery: "Online with optional practical session",
-    image: "/assets/index-slider-9.jpg",
+    image: "/photos/norrsken-steps-group.webp",
     modules: [
       "Rigging hardware and pre-use inspection",
       "Sling angles, center of gravity, and load calculations",

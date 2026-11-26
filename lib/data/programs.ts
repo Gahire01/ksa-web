@@ -9,7 +9,7 @@ export const programs: Program[] = [
     description:
       "Combine construction-specific hazard management with a broad OSH foundation and first-aid essentials. The program is designed for people who manage work on active sites and need to coordinate risk assessments, inductions, inspections, and emergency response.",
     duration: "3 courses · about 24 learning hours",
-    image: "/assets/index-slider-7.jpg",
+    image: "/photos/eco-park-group.webp",
     courseSlugs: [
       "construction-safety-and-health-management",
       "occupational-safety-and-health-osh",
@@ -30,7 +30,7 @@ export const programs: Program[] = [
     description:
       "A practical package for fire marshals, first-aid responders, and safety committee members. It brings together first aid, fire fighting, and the OSH basics needed to plan drills and coordinate an emergency response.",
     duration: "3 courses · about 21 learning hours",
-    image: "/assets/index-slider-11.jpg",
+    image: "/photos/hi-vis-partners.webp",
     courseSlugs: ["first-aid-training", "fire-fighting-training", "occupational-safety-and-health-osh"],
     outcomes: [
       "Respond to injuries and sudden illness at work",
@@ -47,7 +47,7 @@ export const programs: Program[] = [
     description:
       "This program pairs rigging safety with the workplace safety foundation that supervisors need to manage lifting operations. It is suited to teams working with cranes, hoists, and suspended loads in construction, logistics, and maintenance.",
     duration: "2 courses · about 18 learning hours",
-    image: "/assets/index-slider-9.jpg",
+    image: "/photos/norrsken-steps-group.webp",
     courseSlugs: ["rigger-safety-training", "occupational-safety-and-health-osh"],
     outcomes: [
       "Inspect gear and plan a lift before work starts",
@@ -64,7 +64,7 @@ export const programs: Program[] = [
     description:
       "An accessible entry point for offices, warehouses, schools, and service organizations. The program covers everyday hazard awareness, risk control, and basic first aid so that teams can prevent incidents and respond with confidence when something goes wrong.",
     duration: "2 courses · about 16 learning hours",
-    image: "/assets/index-slider-1.jpg",
+    image: "/photos/womens-safety-group-wide.webp",
     courseSlugs: ["occupational-safety-and-health-osh", "first-aid-training"],
     outcomes: [
       "Identify and control everyday workplace hazards",

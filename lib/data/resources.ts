@@ -7,7 +7,7 @@ export const resources: ResourceArticle[] = [
     category: "Safety spotlight",
     summary:
       "Hot conditions can affect anyone. Learn the early warning signs and the practical controls that protect outdoor and workshop teams.",
-    image: "/assets/index-slider-10.jpg",
+    image: "/photos/outdoor-training-group.webp",
     readingTime: "6 min read",
     publishedAt: "2026-11-15",
     author: "Kigali Safety Academy",
@@ -55,7 +55,7 @@ export const resources: ResourceArticle[] = [
     category: "Workplace topics",
     summary:
       "A quick pre-shift PPE check can catch damage before it becomes an injury. Here is a simple routine for teams.",
-    image: "/assets/index-slider-1.jpg",
+    image: "/photos/hi-vis-partners.webp",
     readingTime: "4 min read",
     publishedAt: "2026-11-08",
     author: "Kigali Safety Academy",
@@ -99,7 +99,7 @@ export const resources: ResourceArticle[] = [
     category: "Emergency response",
     summary:
       "Pull, aim, squeeze, sweep. A clear guide to using a fire extinguisher safely and knowing when to step back.",
-    image: "/assets/index-slider-2.jpg",
+    image: "/photos/eco-park-group.webp",
     readingTime: "5 min read",
     publishedAt: "2026-10-30",
     author: "Kigali Safety Academy",
@@ -143,7 +143,7 @@ export const resources: ResourceArticle[] = [
     category: "Workplace topics",
     summary:
       "Before anyone climbs, check the ground, the structure, the access, and the edge protection. A short checklist for site teams.",
-    image: "/assets/index-slider-7.jpg",
+    image: "/photos/norrsken-steps-group.webp",
     readingTime: "5 min read",
     publishedAt: "2026-10-18",
     author: "Kigali Safety Academy",
@@ -187,7 +187,7 @@ export const resources: ResourceArticle[] = [
     category: "Workplace topics",
     summary:
       "A short report is only useful if it leads to action. Build a simple reporting habit that teams trust.",
-    image: "/assets/index-slider-9.jpg",
+    image: "/photos/classroom-session.webp",
     readingTime: "6 min read",
     publishedAt: "2026-10-02",
     author: "Kigali Safety Academy",

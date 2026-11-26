@@ -18,7 +18,7 @@ export const events: EventItem[] = [
     seatsRemaining: 64,
     registrationOpen: true,
     focus: "Heat stress",
-    image: "/assets/index-slider-10.jpg",
+    image: "/photos/outdoor-training-group.webp",
     highlights: [
       "Recognize early signs of heat exhaustion",
       "Plan hydration, shade, and work-rest cycles",
@@ -50,7 +50,7 @@ export const events: EventItem[] = [
     seatsRemaining: 9,
     registrationOpen: true,
     focus: "First aid",
-    image: "/assets/index-slider-11.jpg",
+    image: "/photos/classroom-group.webp",
     highlights: [
       "Guided practice with training manikins",
       "CPR and AED awareness",
@@ -83,7 +83,7 @@ export const events: EventItem[] = [
     seatsRemaining: 17,
     registrationOpen: true,
     focus: "Fire safety",
-    image: "/assets/index-slider-2.jpg",
+    image: "/photos/eco-park-group.webp",
     highlights: [
       "Evacuation roles and roll call",
       "Extinguisher types and selection",
@@ -116,7 +116,7 @@ export const events: EventItem[] = [
     seatsRemaining: 52,
     registrationOpen: true,
     focus: "Construction",
-    image: "/assets/index-slider-7.jpg",
+    image: "/photos/norrsken-steps-group.webp",
     highlights: [
       "Site risk assessment workshop",
       "Toolbox talk practice",
@@ -152,7 +152,7 @@ export const events: EventItem[] = [
     seatsRemaining: 11,
     registrationOpen: true,
     focus: "Lifting & rigging",
-    image: "/assets/index-slider-9.jpg",
+    image: "/photos/hi-vis-partners.webp",
     highlights: [
       "Pre-use gear inspection",
       "Sling angles and load capacity",
@@ -187,7 +187,7 @@ export const events: EventItem[] = [
     seatsRemaining: 38,
     registrationOpen: true,
     focus: "Supervision",
-    image: "/assets/index-slider-1.jpg",
+    image: "/photos/classroom-session.webp",
     highlights: [
       "The supervisor's safety responsibilities",
       "Planning controls before work starts",
@@ -220,7 +220,7 @@ export const events: EventItem[] = [
     seatsRemaining: 0,
     registrationOpen: false,
     focus: "Workplace safety",
-    image: "/assets/index-slider-1.jpg",
+    image: "/photos/norrsken-building-group.webp",
     highlights: ["Hazard hunt exercise", "Safety conversation practice", "Open discussion"],
     agenda: ["Welcome", "Hazard awareness", "Practical exercise", "Closing"],
   },
@@ -241,7 +241,7 @@ export const events: EventItem[] = [
     seatsRemaining: 0,
     registrationOpen: false,
     focus: "Emergency response",
-    image: "/assets/index-slider-11.jpg",
+    image: "/photos/womens-safety-group-wide.webp",
     highlights: ["Emergency role mapping", "Drill planning", "Team communication"],
     agenda: ["Welcome", "Role mapping", "Drill planning", "Q&A"],
   },

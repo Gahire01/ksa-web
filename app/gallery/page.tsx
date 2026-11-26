@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: "Academy Gallery | Kigali Safety Academy",
     description: "Training moments, practical workshops, and safety drills.",
     url: "/gallery",
-    images: [{ url: "/assets/index-slider-11.jpg", alt: "Kigali Safety Academy practical training" }],
+    images: [{ url: "/photos/academy-group.webp", alt: "Kigali Safety Academy learners and trainers" }],
   },
 };
 

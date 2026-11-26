@@ -6,11 +6,11 @@ import SectionHead from "@/components/SectionHead";
 import type { Course, Program } from "@/lib/types";
 
 const categories = [
-  { name: "Construction Safety and Health Management", image: "index-slider-7.jpg", link: "/programs/construction-safety-program" },
-  { name: "Occupational Safety and Health (OSH)", image: "index-slider-1.jpg", link: "/courses/occupational-safety-and-health-osh" },
-  { name: "First Aid Training", image: "index-slider-11.jpg", link: "/courses/first-aid-training" },
-  { name: "Fire Fighting Training", image: "index-slider-2.jpg", link: "/courses/fire-fighting-training" },
-  { name: "Rigger Safety Training", image: "index-slider-9.jpg", link: "/courses/rigger-safety-training" },
+  { name: "Construction Safety and Health Management", image: "/photos/eco-park-group.webp", link: "/programs/construction-safety-program" },
+  { name: "Occupational Safety and Health (OSH)", image: "/photos/classroom-session.webp", link: "/courses/occupational-safety-and-health-osh" },
+  { name: "First Aid Training", image: "/photos/classroom-group.webp", link: "/courses/first-aid-training" },
+  { name: "Fire Fighting Training", image: "/photos/outdoor-training-group.webp", link: "/courses/fire-fighting-training" },
+  { name: "Rigger Safety Training", image: "/photos/norrsken-steps-group.webp", link: "/courses/rigger-safety-training" },
 ];
 
 const learnerBenefits = [
@@ -130,7 +130,7 @@ export default async function HomePage() {
       <section className="site-container category-section" aria-label="Training programs by industry">
         <div className="category-grid" role="region" aria-label="Training categories, scroll horizontally for more" tabIndex={0}>
           {categories.map((category) => (
-            <Link className="category-card" href={category.link} key={category.name} style={{ backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.72),transparent 62%),url(/assets/${category.image})` }}>
+            <Link className="category-card" href={category.link} key={category.name} style={{ backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.72),transparent 62%),url(${category.image})` }}>
               <span className="category-title">{category.name}</span>
               <span className="category-button">Programs</span>
             </Link>
