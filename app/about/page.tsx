@@ -56,6 +56,7 @@ export default async function AboutPage() {
           <h2>Safety knowledge should be accessible and useful.</h2>
           <p>Workplace injuries are not inevitable. Many are prevented by simple things done consistently: a clear plan, a short conversation about a hazard, a check that equipment is fit for use, and knowing what to do when something goes wrong.</p>
           <p>Our courses bring these ideas together in a format that fits around work. We write for people who need practical understanding—not just a certificate—and for organizations that want safety learning to be part of how they operate.</p>
+          <p>Our learning approach combines theory and practice. We hold classroom sessions every Sunday, and we also provide practical learning in the field where learners visit real sites to gain hands-on experience.</p>
         </div>
         <div className="about-callout">
           <span className="eyebrow">OUR FOCUS</span>

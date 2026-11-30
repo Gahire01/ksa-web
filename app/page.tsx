@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { getCourses, getGalleryHighlights, getPrograms, getResources, getSiteStats } from "@/lib/api";
 import SectionHead from "@/components/SectionHead";
+import Testimonials from "@/components/Testimonials";
 import type { Course, Program } from "@/lib/types";
 
 const categories = [
-  { name: "Construction Safety and Health Management", image: "/photos/eco-park-group.webp", link: "/programs/construction-safety-program" },
-  { name: "Occupational Safety and Health (OSH)", image: "/photos/classroom-session.webp", link: "/courses/occupational-safety-and-health-osh" },
-  { name: "First Aid Training", image: "/photos/classroom-group.webp", link: "/courses/first-aid-training" },
-  { name: "Fire Fighting Training", image: "/photos/outdoor-training-group.webp", link: "/courses/fire-fighting-training" },
-  { name: "Rigger Safety Training", image: "/photos/norrsken-steps-group.webp", link: "/courses/rigger-safety-training" },
+  { name: "Construction Safety", duration: "3 months", image: "/photos/eco-park-group.webp", link: "/courses/construction-safety-and-health-management" },
+  { name: "Occupational Safety & Health (OSH)", duration: "3 months", image: "/photos/classroom-session.webp", link: "/courses/occupational-safety-and-health-osh" },
+  { name: "First Aid Training", duration: "1–2 days", image: "/photos/classroom-group.webp", link: "/courses/first-aid-training" },
+  { name: "Fire Fighting Training", duration: "1–2 days", image: "/photos/outdoor-training-group.webp", link: "/courses/fire-fighting-training" },
+  { name: "Rigger Safety Training", duration: "1–2 days", image: "/photos/norrsken-steps-group.webp", link: "/courses/rigger-safety-training" },
 ];
 
 const learnerBenefits = [
@@ -116,12 +117,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="site-container category-section" aria-label="Training programs by industry">
+      <section className="site-container category-section" aria-label="Courses and durations">
         <div className="category-grid" role="region" aria-label="Training categories, scroll horizontally for more" tabIndex={0}>
           {categories.map((category) => (
             <Link className="category-card" href={category.link} key={category.name} style={{ backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.72),transparent 62%),url(${category.image})` }}>
               <span className="category-title">{category.name}</span>
-              <span className="category-button">Programs</span>
+              <span className="category-button">{category.duration}</span>
             </Link>
           ))}
         </div>
@@ -180,6 +181,8 @@ export default async function HomePage() {
           />
         </div>
       </section>
+
+      <Testimonials />
 
       <section className="site-container home-gallery-section" aria-labelledby="home-gallery-title">
         <SectionHead

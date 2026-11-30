@@ -3,12 +3,12 @@ import type { Course } from "@/lib/types";
 export const courses: Course[] = [
   {
     slug: "construction-safety-and-health-management",
-    title: "Construction Safety and Health Management",
+    title: "Construction Safety",
     category: "Construction",
     summary: "Plan, coordinate, and monitor practical safety controls on active construction sites.",
     description:
       "Construction work changes every day, and so do its hazards. This course gives site supervisors, safety officers, and contractors a practical framework for identifying risks, planning controls, and keeping workers safe from excavation to handover. Lessons focus on real site conditions, clear communication, and simple records that support safer decisions.",
-    duration: "8 hours · self-paced",
+    duration: "3 months",
     level: "Intermediate",
     delivery: "Online, self-paced",
     image: "/photos/eco-park-group.webp",
@@ -34,12 +34,12 @@ export const courses: Course[] = [
   },
   {
     slug: "occupational-safety-and-health-osh",
-    title: "Occupational Safety and Health (OSH)",
+    title: "Occupational Safety & Health (OSH)",
     category: "Workplace safety",
     summary: "Build a strong foundation in workplace hazard awareness, risk control, and safety culture.",
     description:
       "A broad introduction to occupational safety and health for anyone who wants to make their workplace safer. The course explains how hazards are identified, how risk is assessed, and how everyday controls—from signage to worker participation—come together in a safety management system.",
-    duration: "10 hours · self-paced",
+    duration: "3 months",
     level: "Beginner",
     delivery: "Online, self-paced",
     image: "/photos/classroom-session.webp",
@@ -70,7 +70,7 @@ export const courses: Course[] = [
     summary: "Respond calmly and confidently to common workplace injuries and medical emergencies.",
     description:
       "This course covers the first-aid actions that matter most in a workplace emergency. Learn how to assess a scene, call for help, and provide basic care while waiting for professional medical support. Practical demonstrations and scenario prompts help you remember what to do under pressure.",
-    duration: "6 hours · self-paced",
+    duration: "1–2 days",
     level: "Beginner",
     delivery: "Online with optional practical session",
     image: "/photos/classroom-group.webp",
@@ -101,7 +101,7 @@ export const courses: Course[] = [
     summary: "Understand fire behavior, use extinguishers correctly, and support a safe evacuation.",
     description:
       "A practical introduction to workplace fire safety. The course explains how fires start and spread, how to choose the right extinguisher, and how to support an orderly evacuation. It also covers prevention habits that stop small risks from becoming serious incidents.",
-    duration: "5 hours · self-paced",
+    duration: "1–2 days",
     level: "Beginner",
     delivery: "Online with optional practical session",
     image: "/photos/outdoor-training-group.webp",
@@ -132,7 +132,7 @@ export const courses: Course[] = [
     summary: "Plan safe lifts, inspect rigging gear, and communicate clearly with the lifting team.",
     description:
       "Rigging work depends on careful planning and good communication. This course introduces the hardware, calculations, and habits that keep suspended loads under control. It is designed for workers who take part in lifting operations and for supervisors who plan and oversee them.",
-    duration: "8 hours · self-paced",
+    duration: "1–2 days",
     level: "Intermediate",
     delivery: "Online with optional practical session",
     image: "/photos/norrsken-steps-group.webp",

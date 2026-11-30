@@ -71,6 +71,16 @@ export interface SiteStat {
   detail: string;
 }
 
+export interface TestimonialItem {
+  id: string;
+  name: string;
+  role: string;
+  rating: number;
+  message: string;
+  avatarUrl: string | null;
+  createdAt: string;
+}
+
 export interface GalleryPhoto {
   id: string;
   title: string;
