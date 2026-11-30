@@ -151,10 +151,10 @@ export default async function BusinessPage() {
 
       <section className="site-container cta-inline-band">
         <div>
-          <h2>Planning an event or practical drill?</h2>
+          <h2>Planning practical safety training?</h2>
           <p>We can bring first aid, fire safety, or rigging practice to your team.</p>
         </div>
-        <Link className="button button-orange" href="/events">See upcoming events</Link>
+        <Link className="button button-orange" href="/contact">Ask about team training</Link>
       </section>
     </main>
   );

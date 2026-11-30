@@ -8,7 +8,7 @@ import { getFaqGroups } from "@/lib/api";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Answers about Kigali Safety Academy courses, registration, certificates, events, safety alerts, and support.",
+    "Answers about Kigali Safety Academy courses, registration, certificates, and support.",
   alternates: { canonical: "/faq" },
 };
 
@@ -20,7 +20,7 @@ export default async function FaqPage() {
       <PageHero
         eyebrow="HELP & FAQ"
         title="Questions, answered clearly"
-        intro="Find quick answers about training, registration, certificates, events, and the safety alerts we publish. If your question is not here, contact the academy team."
+        intro="Find quick answers about training, registration, and certificates. If your question is not here, contact the academy team."
         actions={<Link className="button button-orange" href="/contact">Ask us directly</Link>}
         compact
       />

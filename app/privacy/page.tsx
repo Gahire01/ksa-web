@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy Information",
   description:
-    "How Kigali Safety Academy handles personal information submitted through the website, forms, events, and communications.",
+    "How Kigali Safety Academy handles personal information submitted through the website, forms, and communications.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2>1. Overview</h2>
-            <p>Kigali Safety Academy respects your privacy. This notice describes the personal information we may collect through this website and how we aim to handle it responsibly. It applies to website visitors, learners, event participants, and organizations that contact us.</p>
+            <p>Kigali Safety Academy respects your privacy. This notice describes the personal information we may collect through this website and how we aim to handle it responsibly. It applies to website visitors, learners, and organizations that contact us.</p>
             <p>Some features on this website are still being connected to the academy's backend services. Where a form is operating in preview mode, the details you enter are validated but are not yet stored or transmitted to the academy. Those forms are labelled accordingly.</p>
           </section>
 
@@ -37,7 +37,6 @@ export default function PrivacyPage() {
             <ul>
               <li>Contact details you submit, such as your name, email address, phone number, and organization.</li>
               <li>Inquiry details, including the topic you select and the message you write.</li>
-              <li>Event registration details, including any access needs or notes you choose to share.</li>
               <li>Account registration details, such as your name, email, phone number, and course of interest.</li>
               <li>Certificate verification requests, including the certificate ID and learner surname.</li>
               <li>Newsletter subscription details, if you choose to subscribe.</li>
@@ -47,7 +46,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2>3. How we use information</h2>
-            <p>We use personal information to respond to inquiries, plan and deliver training, process event requests, provide support, verify certificates, send updates you have asked for, and improve the website and our services.</p>
+            <p>We use personal information to respond to inquiries, plan and deliver training, provide support, verify certificates, send updates you have asked for, and improve the website and our services.</p>
             <p>We do not sell personal information. We aim to collect only what is needed for the purpose described when you submit it.</p>
           </section>
 
@@ -76,7 +75,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2>8. Children</h2>
-            <p>Our courses and events are intended for people who are old enough to take part in workplace training. If you are submitting information on behalf of a minor, please ensure you have the appropriate authority and consent.</p>
+            <p>Our courses are intended for people who are old enough to take part in workplace training. If you are submitting information on behalf of a minor, please ensure you have the appropriate authority and consent.</p>
           </section>
 
           <section>

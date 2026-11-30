@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Kigali Safety Academy about courses, team training, events, certificates, or partnerships.",
+    "Contact Kigali Safety Academy about courses, team training, certificates, or partnerships.",
   alternates: { canonical: "/contact" },
 };
 
@@ -22,7 +22,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
     "General inquiry",
     "Course information",
     "Business training",
-    "Event registration",
     "Learning partnership",
     "Certificate help",
     "Account help",
@@ -35,7 +34,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <PageHero
         eyebrow="CONTACT US"
         title="Talk to the academy team"
-        intro="Questions about a course, a team booking, an event, or a certificate? Send a message or reach us directly. We are happy to help you find the right next step."
+        intro="Questions about a course, a team booking, or a certificate? Send a message or reach us directly. We are happy to help you find the right next step."
         compact
       />
       <Breadcrumbs items={[{ label: "Contact" }]} />
@@ -72,7 +71,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             defaultTopic={requestedTopic}
             defaultMessage={courseContext}
             heading="Send us a message"
-            intro="Share a few details and the academy team can point you to the right course, event, or service."
+            intro="Share a few details and the academy team can point you to the right course or service."
           />
 
           <div className="contact-faq">
@@ -99,11 +98,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <h2>Training for a team?</h2>
             <p>Tell us the number of learners, the work they do, and your preferred timing. We will suggest a practical option.</p>
             <Link className="form-submit sidebar-cta" href="/business">Business training</Link>
-          </div>
-          <div className="sidebar-card sidebar-help">
-            <h2>Upcoming events</h2>
-            <p>See webinars, workshops, and practical drills with limited places.</p>
-            <Link className="text-link" href="/events">View events <span aria-hidden="true">›</span></Link>
           </div>
           <div className="sidebar-card sidebar-help">
             <h2>Certificate help</h2>

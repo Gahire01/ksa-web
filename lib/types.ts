@@ -32,45 +32,6 @@ export interface Program {
   audience: string;
 }
 
-export type AlertSeverity = "critical" | "warning" | "advisory" | "info";
-
-export interface SafetyAlert {
-  slug: string;
-  title: string;
-  severity: AlertSeverity;
-  summary: string;
-  publishedAt: string;
-  effectiveUntil?: string;
-  source?: string;
-  active: boolean;
-  body: string[];
-  actionItems: string[];
-}
-
-export type EventFormat = "In person" | "Online" | "Hybrid";
-
-export interface EventItem {
-  slug: string;
-  title: string;
-  summary: string;
-  description: string;
-  format: EventFormat;
-  location: string;
-  startDate: string;
-  endDate?: string;
-  startTime: string;
-  endTime: string;
-  timezone: string;
-  price: string;
-  seats?: number;
-  seatsRemaining?: number;
-  registrationOpen: boolean;
-  focus: string;
-  image: string;
-  highlights: string[];
-  agenda: string[];
-}
-
 export interface ArticleSection {
   heading: string;
   paragraphs: string[];

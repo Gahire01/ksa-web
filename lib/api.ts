@@ -1,19 +1,15 @@
 import { courses, courseCategories, officialCourses } from "@/lib/data/courses";
 import { programs } from "@/lib/data/programs";
-import { events } from "@/lib/data/events";
-import { safetyAlerts } from "@/lib/data/alerts";
 import { resources } from "@/lib/data/resources";
 import { faqs, instructors } from "@/lib/data/site-content";
 import { seedGalleryPhotos } from "@/lib/data/gallery";
 import { siteConfig } from "@/lib/site";
 import type {
   Course,
-  EventItem,
   FormResult,
   GalleryPhoto,
   Program,
   ResourceArticle,
-  SafetyAlert,
   SiteStat,
 } from "@/lib/types";
 
@@ -25,10 +21,6 @@ import type {
  * function with a fetch to your API (or ORM call) and keep the return types.
  * Comments marked BACKEND show the intended integration point.
  */
-
-function todayIso() {
-  return new Date().toISOString().slice(0, 10);
-}
 
 export async function getCourses(): Promise<Course[]> {
   // BACKEND: GET /courses
@@ -62,56 +54,6 @@ export async function getPrograms(): Promise<Program[]> {
 export async function getProgram(slug: string): Promise<Program | undefined> {
   // BACKEND: GET /programs/:slug
   return programs.find((program) => program.slug === slug);
-}
-
-export async function getUpcomingEvents(limit?: number): Promise<EventItem[]> {
-  // BACKEND: GET /events?status=upcoming
-  const today = todayIso();
-  const upcoming = events
-    .filter((event) => event.startDate >= today)
-    .sort((a, b) => a.startDate.localeCompare(b.startDate));
-  return typeof limit === "number" ? upcoming.slice(0, limit) : upcoming;
-}
-
-export async function getAllEvents(): Promise<EventItem[]> {
-  return [...events].sort((a, b) => a.startDate.localeCompare(b.startDate));
-}
-
-export async function getPastEvents(limit?: number): Promise<EventItem[]> {
-  // BACKEND: GET /events?status=past
-  const today = todayIso();
-  const past = events
-    .filter((event) => event.startDate < today)
-    .sort((a, b) => b.startDate.localeCompare(a.startDate));
-  return typeof limit === "number" ? past.slice(0, limit) : past;
-}
-
-export async function getEvent(slug: string): Promise<EventItem | undefined> {
-  // BACKEND: GET /events/:slug
-  return events.find((event) => event.slug === slug);
-}
-
-export async function getActiveAlerts(limit?: number): Promise<SafetyAlert[]> {
-  // BACKEND: GET /alerts?active=true
-  const severityRank = { critical: 0, warning: 1, advisory: 2, info: 3 } as const;
-  const active = safetyAlerts
-    .filter((alert) => alert.active)
-    .sort((a, b) => {
-      const bySeverity = severityRank[a.severity] - severityRank[b.severity];
-      return bySeverity !== 0 ? bySeverity : b.publishedAt.localeCompare(a.publishedAt);
-    });
-  return typeof limit === "number" ? active.slice(0, limit) : active;
-}
-
-export async function getAlert(slug: string): Promise<SafetyAlert | undefined> {
-  // BACKEND: GET /alerts/:slug
-  return safetyAlerts.find((alert) => alert.slug === slug);
-}
-
-export async function getArchivedAlerts(): Promise<SafetyAlert[]> {
-  return safetyAlerts
-    .filter((alert) => !alert.active)
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 export async function getResources(limit?: number): Promise<ResourceArticle[]> {
@@ -150,12 +92,10 @@ export async function getFaqGroups() {
 }
 
 export async function getSiteStats(): Promise<SiteStat[]> {
-  const upcoming = await getUpcomingEvents();
   return [
     { label: "Learners trained", value: siteConfig.learnersTrained, detail: "Individuals and teams across Rwanda" },
     { label: "Core courses", value: String(courses.length), detail: "Focused, practical safety topics" },
     { label: "Training programs", value: String(programs.length), detail: "Pathways for teams and individuals" },
-    { label: "Upcoming events", value: String(upcoming.length), detail: "Workshops, webinars, and drills" },
   ];
 }
 
@@ -207,35 +147,6 @@ export async function subscribeToUpdates(email: string): Promise<FormResult> {
   return {
     ok: true,
     message: "You are on the preview list. Subscriber storage will be enabled when the backend is connected.",
-  };
-}
-
-export interface EventRegistrationInput {
-  name: string;
-  email: string;
-  phone?: string;
-  organization?: string;
-  notes?: string;
-}
-
-export async function registerForEvent(slug: string, input: EventRegistrationInput): Promise<FormResult> {
-  // BACKEND: POST /events/:slug/registrations
-  const event = await getEvent(slug);
-  if (!event) {
-    return { ok: false, message: "We could not find that event. Please check the events page and try again." };
-  }
-  if (!event.registrationOpen) {
-    return { ok: false, message: "Registration for this event is closed. Browse the events page for upcoming dates." };
-  }
-  console.info("[events] registration validated", {
-    slug,
-    name: input.name,
-    email: input.email,
-    organization: input.organization,
-  });
-  return {
-    ok: true,
-    message: `Thanks, ${input.name.split(" ")[0] || "there"}. Your place request for ${event.title} has been validated. Confirmation will be sent to ${input.email} once event registration is connected.`,
   };
 }
 

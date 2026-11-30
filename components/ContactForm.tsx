@@ -9,7 +9,6 @@ const defaultTopics = [
   "General inquiry",
   "Course information",
   "Business training",
-  "Event registration",
   "Learning partnership",
   "Certificate help",
   "Account help",

@@ -9,8 +9,8 @@ export default function SiteFooter() {
         <div className="site-container footer-top-inner">
           <div className="footer-top-copy">
             <span className="eyebrow">STAY CONNECTED</span>
-            <h2>Training dates, safety alerts, and practical resources.</h2>
-            <p>Join the academy update list for upcoming events and new safety guidance.</p>
+            <h2>Practical training and resources for safer work.</h2>
+            <p>Join the academy update list for new resources and training guidance.</p>
           </div>
           <NewsletterForm />
         </div>

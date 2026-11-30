@@ -105,7 +105,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
 
           <section className="info-note" aria-labelledby="course-certificate">
             <h2 id="course-certificate">Completion and certificate</h2>
-            <p>{course.certificate} Certificate issuance and fees are confirmed by the academy when you complete the course. Practical courses may include an optional in-person session; check the events page for scheduled dates.</p>
+            <p>{course.certificate} Certificate issuance and fees are confirmed by the academy when you complete the course. Practical courses may include an optional in-person session; contact the academy for scheduled dates.</p>
           </section>
 
           {relatedPrograms.length ? (

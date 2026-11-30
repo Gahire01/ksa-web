@@ -6,28 +6,24 @@ A multi-page Next.js 15 website for Kigali Safety Academy, the practical occupat
 - Contact email: [kigalisafetyacademy@gmail.com](mailto:kigalisafetyacademy@gmail.com)
 - Positioning: **500+ learners trained** and **Kigali Safety Academy – Empowering Safe Workplaces.**
 
-The public site covers the training catalogue, course and program detail pages, events, safety alerts, the resource library, organisation training, partnerships, student support, and contact pages. Courses, programs, events, alerts, resources, instructors, and FAQs still come from the typed seed layer in `lib/data/`. The academy gallery is backed by Neon PostgreSQL and has a private admin area at `/admin/gallery`.
+The public site covers the training catalogue, course and program detail pages, the resource library, organisation training, partnerships, student support, and contact pages. Courses, programs, resources, instructors, and FAQs still come from the typed seed layer in `lib/data/`. The academy gallery is backed by Neon PostgreSQL and has a private admin area at `/admin/gallery`.
 
 ## Pages and routes
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Homepage with the owner-requested hero benefits, 500+ learner stat, featured training, events, alerts, resources, and a gallery preview |
+| `/` | Homepage with the owner-requested hero benefits, 500+ learner stat, featured training, resources, and a gallery preview |
 | `/courses` | Searchable/filterable course catalogue |
 | `/courses/[slug]` | Course detail, modules, outcomes, audience, related courses |
 | `/programs` | Structured training programs |
 | `/programs/[slug]` | Program detail and included courses |
-| `/events` | Upcoming events with format filters, plus past events |
-| `/events/[slug]` | Event detail and registration form |
-| `/alerts` | Active and archived safety alerts |
-| `/alerts/[slug]` | Full alert guidance and action checklist |
 | `/resources` | Safety library with featured article |
 | `/resources/[slug]` | Full article |
 | `/gallery` | Public academy gallery: curated photos plus published admin uploads, category filters, and lightbox |
 | `/about` | Mission, values, approach, instructors |
 | `/business` | Team and organisation training + inquiry form |
 | `/partnerships` | Learning partnership information + inquiry form |
-| `/students` | Student hub with quick links and updates |
+| `/students` | Student hub with quick links and learning steps |
 | `/verify` | Certificate verification (backend-ready) |
 | `/contact` | Contact details, message form, quick FAQs |
 | `/faq` | Grouped FAQ accordion |
@@ -38,7 +34,7 @@ The public site covers the training catalogue, course and program detail pages, 
 | `/sitemap.xml`, `/robots.txt` | SEO routes (`/admin/` and `/api/` excluded from indexing) |
 | `/api/*` | Form, auth, verification, and gallery endpoints |
 
-The site-wide safety-alert strip above the header has been removed at the owner's request. Safety alerts remain available through the alerts pages, homepage alert cards, navigation, and footer.
+Events and safety-alert pages, homepage sections, navigation links, and related public-site content have been removed.
 
 ## Run locally
 
@@ -122,7 +118,7 @@ public/assets/        Logo and locally stored training photographs
 
 - Server components read seed content through `lib/api.ts` and gallery content through `lib/gallery.ts`.
 - Interactive pieces (menus, filters, forms, lightbox, admin tools, dismissible notices) are the only client components.
-- Forms post JSON to `/api/contact`, `/api/newsletter`, `/api/events/[slug]/register`, `/api/auth/*`, and `/api/verify`.
+- Forms post JSON to `/api/contact`, `/api/newsletter`, `/api/auth/*`, and `/api/verify`.
 - Route handlers validate input and return a clearly labelled preview response where an external service is not connected yet.
 - Gallery endpoints: `POST /api/gallery/admin/login`, `POST /api/gallery/admin/logout`, `POST /api/gallery/items`, `PATCH|DELETE /api/gallery/items/[id]`, and `GET /api/gallery/items/[id]/image`.
 
@@ -142,18 +138,16 @@ The site builds with `npm run build` and runs on Vercel, a Node host, or a conta
 
 - Courses: `lib/data/courses.ts`
 - Programs: `lib/data/programs.ts`
-- Events: `lib/data/events.ts`
-- Alerts: `lib/data/alerts.ts`
 - Articles: `lib/data/resources.ts`
 - Instructors + FAQs: `lib/data/site-content.ts`
 - Curated gallery images: `lib/data/gallery.ts`
 - Navigation/footer/email/learner count: `lib/site.ts`
 
-Seed dates are ISO strings (`YYYY-MM-DD`). Upcoming versus past events and active alerts are derived in `lib/api.ts`, so the site stays current without manual list reordering. New gallery photos are managed at `/admin/gallery` and do not require a code change.
+New gallery photos are managed at `/admin/gallery` and do not require a code change.
 
 ## Notes
 
 - The **500+ learners trained** figure and the homepage headline, benefit bullets, and tagline were supplied by the site owner.
-- The public email is `kigalisafetyacademy@gmail.com`. The phone number, street address details, instructor profiles, event dates/prices, and some seed content still need owner confirmation before launch.
+- The public email is `kigalisafetyacademy@gmail.com`. The phone number, street address details, instructor profiles, and some seed content still need owner confirmation before launch.
 - The supplied logo is used as provided. Confirm rights and attribution for training photography stored in `public/assets/` and uploaded through the gallery.
 - Get consent before publishing a photo that shows a recognisable learner.

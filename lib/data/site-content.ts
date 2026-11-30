@@ -48,7 +48,7 @@ export const faqs: FaqItem[] = [
     group: "Training",
     question: "Are the courses available in person?",
     answer:
-      "Core theory is available online. First aid, fire fighting, and rigging courses also include optional practical sessions and scheduled workshops. Check the events page for upcoming practical dates.",
+      "Core theory is available online. First aid, fire fighting, and rigging courses also include optional practical sessions and scheduled workshops. Contact the academy for scheduled practical dates.",
   },
   {
     group: "Registration",
@@ -67,24 +67,6 @@ export const faqs: FaqItem[] = [
     question: "How do I verify a certificate?",
     answer:
       "Use the certificate verification page with the certificate ID and learner surname. If you do not have the ID, contact the academy with the learner's full name and training date so the team can help.",
-  },
-  {
-    group: "Events",
-    question: "How do event registrations work?",
-    answer:
-      "Choose an event and complete the registration form. You will receive the details you need to confirm your place. Places are limited for practical sessions and are confirmed by the academy team.",
-  },
-  {
-    group: "Events",
-    question: "What is the cancellation policy for events?",
-    answer:
-      "Please let us know as early as possible if you cannot attend so that your place can be offered to someone else. Specific cancellation and transfer terms are confirmed when your place is booked.",
-  },
-  {
-    group: "Safety alerts",
-    question: "Who writes the safety alerts?",
-    answer:
-      "Alerts are published by the Kigali Safety Academy safety desk to share timely reminders and practical guidance. They support awareness and do not replace site-specific risk assessments or local legal requirements.",
   },
   {
     group: "General",

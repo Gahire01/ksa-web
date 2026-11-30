@@ -24,8 +24,8 @@ export default async function ResourcesPage() {
         intro="Short guides, checklists, and workplace topics you can use in toolbox talks or share with your team. Written to be clear, practical, and easy to act on."
         actions={
           <>
-            <Link className="button button-orange" href="/events">Explore events</Link>
-            <Link className="button button-blue" href="/alerts">Current safety alerts</Link>
+            <Link className="button button-orange" href="/courses">Browse courses</Link>
+            <Link className="button button-blue" href="/contact">Contact the academy</Link>
           </>
         }
         meta={

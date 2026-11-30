@@ -15,8 +15,6 @@ export default function NotFound() {
             <Link className="button button-sky" href="/contact">Contact us</Link>
           </div>
           <ul className="not-found-links">
-            <li><Link href="/events">Upcoming events</Link></li>
-            <li><Link href="/alerts">Safety alerts</Link></li>
             <li><Link href="/resources">Safety resources</Link></li>
             <li><Link href="/students">Student hub</Link></li>
             <li><Link href="/faq">FAQ</Link></li>

@@ -22,7 +22,7 @@ const approach = [
   { title: "Understand the work", text: "We start with the tasks, environment, and people involved—not a generic checklist." },
   { title: "Focus on decisions", text: "Training highlights the choices that prevent incidents: planning, communication, and early action." },
   { title: "Make it memorable", text: "Short modules, practical prompts, and scenario questions help learners retain what matters." },
-  { title: "Support follow-through", text: "Resources and alerts help teams keep the conversation going after the training ends." },
+  { title: "Support follow-through", text: "Practical resources help teams keep the conversation going after the training ends." },
 ];
 
 export default async function AboutPage() {

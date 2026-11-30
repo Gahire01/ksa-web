@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { getActiveAlerts, getCourses, getGalleryHighlights, getPrograms, getResources, getSiteStats, getUpcomingEvents } from "@/lib/api";
-import EventCard from "@/components/EventCard";
-import AlertCard from "@/components/AlertCard";
+import { getCourses, getGalleryHighlights, getPrograms, getResources, getSiteStats } from "@/lib/api";
 import SectionHead from "@/components/SectionHead";
 import type { Course, Program } from "@/lib/types";
 
@@ -28,14 +26,6 @@ const heroPoints = [
   {
     title: "Learn Online At Your Own Pace",
     detail: "Access flexible learning opportunities that fit your schedule.",
-  },
-  {
-    title: "Participate In Practical Workshops And Webinars",
-    detail: "Strengthen your knowledge through interactive sessions, demonstrations, and practical drills.",
-  },
-  {
-    title: "Stay Informed",
-    detail: "Access relevant safety alerts, updates, and professional guidance.",
   },
   {
     title: "Flexible Training For Individuals And Organisations",
@@ -75,11 +65,9 @@ function ListPanel({ title, entries, id, cta, ctaHref }: { title: string; entrie
 }
 
 export default async function HomePage() {
-  const [courses, programs, upcomingEvents, alerts, resources, stats, galleryHighlights] = await Promise.all([
+  const [courses, programs, resources, stats, galleryHighlights] = await Promise.all([
     getCourses(),
     getPrograms(),
-    getUpcomingEvents(3),
-    getActiveAlerts(3),
     getResources(3),
     getSiteStats(),
     getGalleryHighlights(4),
@@ -189,38 +177,6 @@ export default async function HomePage() {
             cta="View all courses"
             ctaHref="/courses"
           />
-        </div>
-      </section>
-
-      <section className="home-events-band" aria-labelledby="home-events-title">
-        <div className="site-container">
-          <SectionHead
-            eyebrow="UPCOMING EVENTS"
-            title="Learn together, in person or online"
-            intro="Webinars, practical workshops, and drills with the Kigali Safety Academy team."
-            id="home-events-title"
-            action={<Link className="outline-button" href="/events">View all events</Link>}
-          />
-          {upcomingEvents.length ? (
-            <div className="event-list three-up">
-              {upcomingEvents.map((event) => <EventCard key={event.slug} event={event} />)}
-            </div>
-          ) : (
-            <div className="empty-state"><h3>New events are being planned</h3><p>Check back soon or contact us to ask about upcoming dates.</p></div>
-          )}
-        </div>
-      </section>
-
-      <section className="site-container home-alerts-section" aria-labelledby="home-alerts-title">
-        <SectionHead
-          eyebrow="SAFETY ALERTS"
-          title="Timely guidance from our safety desk"
-          intro="Short, practical reminders that help teams respond to current conditions."
-          id="home-alerts-title"
-          action={<Link className="outline-button" href="/alerts">All safety alerts</Link>}
-        />
-        <div className="alert-grid">
-          {alerts.map((alert) => <AlertCard key={alert.slug} alert={alert} compact />)}
         </div>
       </section>
 

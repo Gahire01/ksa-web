@@ -2,14 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import EventCard from "@/components/EventCard";
-import AlertCard from "@/components/AlertCard";
-import { getActiveAlerts, getUpcomingEvents } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "Student Hub",
   description:
-    "Access Kigali Safety Academy learning links, certificate verification, upcoming events, and support in one place.",
+    "Access Kigali Safety Academy learning links, certificate verification, and support in one place.",
   alternates: { canonical: "/students" },
 };
 
@@ -17,7 +14,7 @@ const quickLinks = [
   { title: "Sign in", text: "Return to your learning when the student portal is connected.", href: "/login", label: "Go to sign in" },
   { title: "Create an account", text: "Register your details and course of interest.", href: "/register", label: "Create an account" },
   { title: "Verify a certificate", text: "Request verification of a completed certificate.", href: "/verify", label: "Verify a certificate" },
-  { title: "Contact support", text: "Get help with a course, event, or account question.", href: "/contact", label: "Contact the academy" },
+  { title: "Contact support", text: "Get help with a course or account question.", href: "/contact", label: "Contact the academy" },
 ];
 
 const steps = [
@@ -28,14 +25,12 @@ const steps = [
 ];
 
 export default async function StudentsPage() {
-  const [events, alerts] = await Promise.all([getUpcomingEvents(2), getActiveAlerts(2)]);
-
   return (
     <main>
       <PageHero
         eyebrow="STUDENT HUB"
         title="Your starting point for learning"
-        intro="Everything you need to begin training, prepare for an event, or ask for help. The student portal is being connected; in the meantime, these links and resources will get you to the right place."
+        intro="Everything you need to begin training, access learning, or ask for help. The student portal is being connected; in the meantime, these links and resources will get you to the right place."
         actions={
           <>
             <Link className="button button-orange" href="/register">Register your interest</Link>
@@ -82,32 +77,6 @@ export default async function StudentsPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="site-container page-section student-updates" aria-labelledby="student-updates-title">
-        <div className="section-head">
-          <div>
-            <span className="eyebrow">STAY UP TO DATE</span>
-            <h2 id="student-updates-title">Events and alerts for learners</h2>
-            <p>Practical sessions and current guidance from the academy.</p>
-          </div>
-        </div>
-        <div className="student-update-grid">
-          <div>
-            <h3 className="subhead">Upcoming events</h3>
-            <div className="event-list">
-              {events.map((event) => <EventCard key={event.slug} event={event} />)}
-            </div>
-            <Link className="text-link" href="/events">All events <span aria-hidden="true">›</span></Link>
-          </div>
-          <div>
-            <h3 className="subhead">Active safety alerts</h3>
-            <div className="alert-grid single">
-              {alerts.map((alert) => <AlertCard key={alert.slug} alert={alert} compact />)}
-            </div>
-            <Link className="text-link" href="/alerts">All alerts <span aria-hidden="true">›</span></Link>
-          </div>
         </div>
       </section>
 

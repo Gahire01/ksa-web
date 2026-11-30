@@ -63,28 +63,6 @@ export const navigation: NavItem[] = [
     ],
   },
   {
-    label: "Events & Alerts",
-    href: "/events",
-    groups: [
-      {
-        title: "Stay informed",
-        links: [
-          { label: "Upcoming events", href: "/events" },
-          { label: "Safety alerts", href: "/alerts" },
-          { label: "Past events", href: "/events#past" },
-        ],
-      },
-      {
-        title: "Learn more",
-        links: [
-          { label: "Safety resources", href: "/resources" },
-          { label: "Frequently asked questions", href: "/faq" },
-          { label: "Student hub", href: "/students" },
-        ],
-      },
-    ],
-  },
-  {
     label: "Resources",
     href: "/resources",
     groups: [
@@ -93,8 +71,6 @@ export const navigation: NavItem[] = [
         links: [
           { label: "Safety spotlight", href: "/resources" },
           { label: "Workplace topics", href: "/resources" },
-          { label: "Safety alerts", href: "/alerts" },
-          { label: "Upcoming events", href: "/events" },
         ],
       },
       {
@@ -154,10 +130,8 @@ export const footerGroups: NavGroup[] = [
     ],
   },
   {
-    title: "Stay informed",
+    title: "Resources",
     links: [
-      { label: "Upcoming events", href: "/events" },
-      { label: "Safety alerts", href: "/alerts" },
       { label: "Safety resources", href: "/resources" },
       { label: "FAQ", href: "/faq" },
     ],

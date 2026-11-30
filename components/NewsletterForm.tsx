@@ -28,7 +28,7 @@ export default function NewsletterForm() {
         <input id="newsletter-email" name="email" type="email" autoComplete="email" placeholder="Your email address" required />
         <button type="submit" disabled={pending}>{pending ? "Adding…" : "Subscribe"}</button>
       </div>
-      <p className="newsletter-note">Occasional training dates, safety alerts, and resources.</p>
+      <p className="newsletter-note">Occasional academy news, training guidance, and resources.</p>
       {status ? <p className={`form-status is-${status.type}`} role="status">{status.message}</p> : null}
     </form>
   );

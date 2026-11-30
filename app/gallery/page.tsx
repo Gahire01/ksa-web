@@ -32,7 +32,7 @@ export default async function GalleryPage() {
         intro="Explore practical workshops, safety drills, and learning sessions. New photos from the academy team appear here as they are published."
         actions={
           <>
-            <Link className="button button-orange" href="/events">Join an upcoming event</Link>
+            <Link className="button button-orange" href="/courses">Browse courses</Link>
             <Link className="button button-blue" href="/contact">Share a training moment</Link>
           </>
         }
@@ -53,7 +53,7 @@ export default async function GalleryPage() {
             <h2 id="gallery-title">Learning in action</h2>
             <p>Browse moments from our courses, workshops, drills, and team sessions.</p>
           </div>
-          <Link className="outline-button" href="/events">See upcoming events</Link>
+          <Link className="outline-button" href="/courses">Explore courses</Link>
         </div>
         <GalleryExplorer photos={photos} />
       </section>
