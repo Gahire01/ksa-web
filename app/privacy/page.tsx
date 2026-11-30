@@ -85,7 +85,13 @@ export default function PrivacyPage() {
 
           <section>
             <h2>10. Contact</h2>
-            <p>For privacy questions or requests, contact <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> or call <a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a>. You can also read our <Link href="/terms">terms of use</Link>.</p>
+            <p>
+              For privacy questions or requests, contact <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> or call:
+              {siteConfig.phoneNumbers.map((phone) => (
+                <span key={phone.href}><br /><a href={`tel:${phone.href}`}>{phone.number}</a></span>
+              ))}
+              <br />You can also read our <Link href="/terms">terms of use</Link>.
+            </p>
           </section>
         </article>
 

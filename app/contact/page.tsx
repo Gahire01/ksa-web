@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const mapUrl = "https://www.google.com/maps/search/?api=1&query=Kacyiru%2C%20Kigali%2C%20Rwanda";
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`;
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string; course?: string }> }) {
   const params = await searchParams;
@@ -52,7 +52,9 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               <span className="contact-card-icon" aria-hidden="true">☎</span>
               <h2>Phone</h2>
               <p>Call during office hours for a quick conversation.</p>
-              <a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a>
+              {siteConfig.phoneNumbers.map((phone) => (
+                <a key={phone.href} href={`tel:${phone.href}`}>{phone.number}</a>
+              ))}
             </article>
             <article className="contact-card">
               <span className="contact-card-icon" aria-hidden="true">⌖</span>
@@ -98,6 +100,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <h2>Training for a team?</h2>
             <p>Tell us the number of learners, the work they do, and your preferred timing. We will suggest a practical option.</p>
             <Link className="form-submit sidebar-cta" href="/business">Business training</Link>
+          </div>
+          <div className="sidebar-card">
+            <h2>Leadership</h2>
+            <p>CEO &amp; Founder: {siteConfig.founder}</p>
           </div>
           <div className="sidebar-card sidebar-help">
             <h2>Certificate help</h2>

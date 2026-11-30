@@ -20,9 +20,12 @@ export default function SiteFooter() {
           <img src="/assets/kigali-safety-academy-logo.webp" alt="Kigali Safety Academy shield logo" width="74" height="74" />
           <strong>Kigali Safety Academy</strong>
           <p>Practical learning for safer workplaces in Rwanda and beyond.</p>
+          <p>CEO &amp; Founder: {siteConfig.founder}</p>
           <ul className="footer-contact-list">
             <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
-            <li><a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a></li>
+            {siteConfig.phoneNumbers.map((phone) => (
+              <li key={phone.href}><a href={`tel:${phone.href}`}>{phone.number}</a></li>
+            ))}
             <li><a href={siteConfig.siteUrl}>{siteConfig.siteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a></li>
             <li>{siteConfig.address}</li>
             <li>{siteConfig.hours}</li>
@@ -44,6 +47,12 @@ export default function SiteFooter() {
       <div className="copyright">
         <div className="site-container copyright-inner">
           <span>Copyright ©2026 Kigali Safety Academy. All rights reserved.</span>
+          <span className="copyright-developed">
+            Developed by{" "}
+            <a href="https://gahire.netlify.app/" target="_blank" rel="noopener noreferrer">
+              Gahire Abdilillah
+            </a>
+          </span>
           <span className="copyright-links">
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>

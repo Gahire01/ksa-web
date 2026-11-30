@@ -134,8 +134,10 @@ export default async function BusinessPage() {
             <h2 id="inquiry-title">Tell us about your team</h2>
             <p>Include the work your team does, the number of learners, and any preferred dates. The academy team will reply with a practical option.</p>
             <ul className="contact-mini-list">
-              <li><strong>Email:</strong> {siteConfig.email}</li>
-              <li><strong>Phone:</strong> +250 788 000 000</li>
+              <li><strong>Email:</strong> <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
+              {siteConfig.phoneNumbers.map((phone) => (
+                <li key={phone.href}><strong>Phone:</strong> <a href={`tel:${phone.href}`}>{phone.number}</a></li>
+              ))}
               <li><strong>Hours:</strong> Monday–Friday, 08:00–17:00 CAT</li>
             </ul>
             <p className="form-note">Prefer to talk first? Call or email and we will arrange a short conversation.</p>

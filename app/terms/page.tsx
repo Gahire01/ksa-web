@@ -96,7 +96,13 @@ export default function TermsPage() {
 
           <section>
             <h2>13. Contact</h2>
-            <p>Questions about these terms? Contact <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> or call <a href={`tel:${siteConfig.phoneHref}`}>{siteConfig.phone}</a>. See also our <Link href="/privacy">privacy information</Link>.</p>
+            <p>
+              Questions about these terms? Contact <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> or call:
+              {siteConfig.phoneNumbers.map((phone) => (
+                <span key={phone.href}><br /><a href={`tel:${phone.href}`}>{phone.number}</a></span>
+              ))}
+              <br />See also our <Link href="/privacy">privacy information</Link>.
+            </p>
           </section>
         </article>
 

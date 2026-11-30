@@ -61,10 +61,11 @@ const organizationSchema = {
   name: siteConfig.name,
   url: siteConfig.siteUrl,
   email: siteConfig.email,
-  telephone: siteConfig.phone,
+  telephone: siteConfig.phoneNumbers.map((phone) => phone.number),
   description: siteConfig.description,
   address: {
     "@type": "PostalAddress",
+    streetAddress: "1 KN 78 Street, Norrsken House",
     addressLocality: "Kigali",
     addressRegion: "Kigali",
     addressCountry: "RW",
