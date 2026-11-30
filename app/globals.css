@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+body {
+  text-transform: capitalize;
+}
+
 :root{--green:#169d3d;--blue:#146eaf;--navy:#172a34;--orange:#ef7624;--ink:#26333c;--muted:#68747b;--line:#e3e8eb;--soft:#f5f7f8}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:160px}body{margin:0;color:var(--ink);background:#fff;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55}a{color:inherit;text-decoration:none}button{font:inherit}.site-container{width:min(1200px,calc(100% - 48px));margin-inline:auto}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .site-header{position:relative;z-index:20;background:#fff;box-shadow:0 1px 5px #0e27301a;border-top:3px solid var(--green)}
