@@ -64,6 +64,7 @@ body {
 @media(max-width:520px){.spotlight-content{grid-template-columns:54px 1fr;gap:9px;padding:13px;min-height:140px;background:linear-gradient(110deg,#133663 0%,#173d70 76%,#a51f3d 76%,#a51f3d 100%)}.spotlight-content>img{width:50px;height:50px;padding:1px}.spotlight-copy h2{font-size:18px}.spotlight-copy p{font-size:11px}.spotlight-points{font-size:9px;gap:3px 8px}.community-strip>img{width:70px;height:70px}}
 
 
+
 /* Single-row industry slider, matching the reference homepage's card strip. */
 .category-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;padding-bottom:2px}
 .category-grid::-webkit-scrollbar{display:none}
@@ -778,3 +779,8 @@ body {
   .admin-panel h2{font-size:21px}
   .admin-photo-grid{grid-template-columns:1fr}
 }
+
+.spotlight-content{position:relative;grid-template-columns:96px minmax(0,1.3fr) minmax(220px,.8fr)}
+.spotlight-since{position:absolute;bottom:15px;right:20px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+@media(max-width:820px){.spotlight-content{grid-template-columns:70px 1fr}}
+@media(max-width:520px){.spotlight-content{grid-template-columns:54px 1fr}}

@@ -107,6 +107,7 @@ export default async function HomePage() {
             <h2>Learn well. Work safely.</h2>
             <p>Practical knowledge for safer, healthier workplaces.</p>
           </div>
+          <div className="spotlight-since">Since: 2020</div>
           <ul className="spotlight-points">
             <li>✓ Self-paced learning</li>
             <li>✓ Workplace-focused topics</li>
