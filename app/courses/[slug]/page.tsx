@@ -154,7 +154,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             <Link className="outline-button" href="/courses">All courses</Link>
           </div>
           <div className="card-grid three">
-            {related.map((item) => <CourseCard key={item.slug} course={item} />)}
+            {related.map((item, index) => <CourseCard key={item.slug} course={item} index={index} />)}
           </div>
         </section>
       ) : null}

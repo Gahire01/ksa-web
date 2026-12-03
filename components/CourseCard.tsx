@@ -1,9 +1,45 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Course } from "@/lib/types";
 
-export default function CourseCard({ course }: { course: Course }) {
+export default function CourseCard({ course, index = 0 }: { course: Course; index?: number }) {
+  const cardRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -36px 0px" },
+    );
+
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <article className="course-card">
+    <article
+      ref={cardRef}
+      className={`course-card reveal-card${isVisible ? " is-visible" : ""}`}
+      style={{ "--reveal-delay": `${Math.min(index, 5) * 80}ms` } as CSSProperties}
+    >
       <Link className="course-card-media" href={`/courses/${course.slug}`} tabIndex={-1} aria-hidden="true">
         <img src={course.image} alt="" width="420" height="240" loading="lazy" />
         <span className="course-card-category">{course.category}</span>

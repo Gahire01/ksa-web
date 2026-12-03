@@ -31,6 +31,16 @@ export default function SiteFooter() {
             <li>{siteConfig.hours}</li>
           </ul>
           <p><Link href="/contact">Contact the academy →</Link></p>
+          <nav className="footer-social-links" aria-label="Follow Kigali Safety Academy">
+            <strong>Follow us</strong>
+            <ul>
+              {siteConfig.socials.map((social) => (
+                <li key={social.label}>
+                  <a href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
         {footerGroups.map((group) => (
           <div className="footer-links" key={group.title}>

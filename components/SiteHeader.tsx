@@ -6,7 +6,6 @@ import { navigation, siteConfig } from "@/lib/site";
 
 const socialIcons = [
   { label: "Facebook", d: "M9.5 8H7V6c0-1 .5-1.5 1.6-1.5H10V1.5C9.6 1.5 8.5 1.5 7.4 1.5 5 1.5 3.2 3 3.2 5.7V8H1v3.4h2.2V22H6.5v-10.6h2.3L9.5 8z" },
-  { label: "X", d: "M17.5 3h3.2l-7 8 8.3 10h-6.5l-5-6.1L4.7 21H1.5l7.5-8.6L1 3h6.7l4.6 5.6L17.5 3zm-1.1 16.1h1.8L6.7 4.8H4.8l11.6 14.3z" },
   { label: "LinkedIn", d: "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.5 4.7 5.8V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4V9z" },
   { label: "TikTok", d: "M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" },
   { label: "YouTube", d: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.5v-7l6.3 3.5-6.3 3.5z" },
@@ -50,11 +49,24 @@ export default function SiteHeader() {
             </Link>
           </div>
           <div className="social-links" aria-label="Social media">
-            {socialIcons.map((social) => (
-              <Link href="/contact" aria-label={`${social.label} — contact Kigali Safety Academy`} key={social.label}>
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d={social.d} /></svg>
-              </Link>
-            ))}
+            {socialIcons.map((social) => {
+              const configuredSocial = siteConfig.socials.find((item) => item.label === social.label);
+              if (!configuredSocial) return null;
+
+              return (
+                <a
+                  aria-label={`Visit Kigali Safety Academy on ${social.label}`}
+                  href={configuredSocial.href}
+                  key={social.label}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d={social.d} />
+                  </svg>
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

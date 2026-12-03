@@ -72,7 +72,7 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
           <section aria-labelledby="program-courses">
             <h2 id="program-courses">Courses included</h2>
             <div className="card-grid two">
-              {includedCourses.map((course) => <CourseCard key={course.slug} course={course} />)}
+              {includedCourses.map((course, index) => <CourseCard key={course.slug} course={course} index={index} />)}
             </div>
           </section>
 

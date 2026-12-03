@@ -18,12 +18,11 @@ export const siteConfig = {
   founded: "2020",
   learnersTrained: "500+",
   socials: [
-    { label: "Facebook", href: "/contact" },
-    { label: "X", href: "/contact" },
-    { label: "LinkedIn", href: "/contact" },
-    { label: "TikTok", href: "/contact" },
-    { label: "YouTube", href: "/contact" },
-    { label: "Instagram", href: "/contact" },
+    { label: "Facebook", href: "https://www.facebook.com/p/Kigali-Safety-Academy-100066390016593/" },
+    { label: "LinkedIn", href: "https://rw.linkedin.com/in/kigali-safety-academy-353697367" },
+    { label: "TikTok", href: "https://www.tiktok.com/@fred_208582" },
+    { label: "YouTube", href: "https://www.youtube.com/@kigalisafetyacademy" },
+    { label: "Instagram", href: "https://www.instagram.com/kigalisafetyacademy/" },
   ],
 } as const;
 

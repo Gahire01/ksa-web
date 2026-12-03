@@ -71,6 +71,18 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      <section className="site-container page-section delivery-information" aria-labelledby="delivery-information-title">
+        <div className="delivery-info-card">
+          <h2 id="delivery-information-title">Website Delivery Information</h2>
+          <ul className="delivery-info-list">
+            <li><strong>Long-term programmes:</strong> 3 months.</li>
+            <li><strong>Short professional courses:</strong> 1–2 days.</li>
+            <li><strong>Assessment:</strong> According to the relevant course requirements.</li>
+            <li><strong>Certification:</strong> Upon successful completion of the applicable training and assessment.</li>
+          </ul>
+        </div>
+      </section>
+
       <section className="band-soft" aria-labelledby="values-title">
         <div className="site-container page-section">
           <div className="section-head">

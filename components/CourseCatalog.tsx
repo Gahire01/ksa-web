@@ -60,7 +60,7 @@ export default function CourseCatalog({ courses, categories }: { courses: Course
 
       {filtered.length ? (
         <div className="card-grid three">
-          {filtered.map((course) => <CourseCard key={course.slug} course={course} />)}
+          {filtered.map((course, index) => <CourseCard key={course.slug} course={course} index={index} />)}
         </div>
       ) : (
         <div className="empty-state">

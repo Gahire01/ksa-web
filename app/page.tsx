@@ -5,11 +5,11 @@ import Testimonials from "@/components/Testimonials";
 import type { Course, Program } from "@/lib/types";
 
 const categories = [
-  { name: "Construction Safety", duration: "3 months", image: "/photos/eco-park-group.webp", link: "/courses/construction-safety-and-health-management" },
-  { name: "Occupational Safety & Health (OSH)", duration: "3 months", image: "/photos/classroom-session.webp", link: "/courses/occupational-safety-and-health-osh" },
-  { name: "First Aid Training", duration: "1–2 days", image: "/photos/classroom-group.webp", link: "/courses/first-aid-training" },
-  { name: "Fire Fighting Training", duration: "1–2 days", image: "/photos/outdoor-training-group.webp", link: "/courses/fire-fighting-training" },
-  { name: "Rigger Safety Training", duration: "1–2 days", image: "/photos/norrsken-steps-group.webp", link: "/courses/rigger-safety-training" },
+  { name: "Construction Safety", duration: "30 hours", image: "/photos/eco-park-group.webp", link: "/courses/construction-safety-and-health-management" },
+  { name: "Occupational Safety & Health (OSH)", duration: "30 hours", image: "/photos/classroom-session.webp", link: "/courses/occupational-safety-and-health-osh" },
+  { name: "First Aid Training", duration: "24 hours", image: "/photos/classroom-group.webp", link: "/courses/first-aid-training" },
+  { name: "Fire Fighting Training", duration: "24 hours", image: "/photos/outdoor-training-group.webp", link: "/courses/fire-fighting-training" },
+  { name: "Rigger Safety Training", duration: "24 hours", image: "/photos/norrsken-steps-group.webp", link: "/courses/rigger-safety-training" },
 ];
 
 const learnerBenefits = [
@@ -182,8 +182,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Testimonials />
-
       <section className="site-container home-gallery-section" aria-labelledby="home-gallery-title">
         <SectionHead
           eyebrow="ACADEMY GALLERY"
@@ -253,6 +251,8 @@ export default async function HomePage() {
           </div>
         ))}
       </section>
+
+      <Testimonials />
     </main>
   );
 }
