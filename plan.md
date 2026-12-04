@@ -100,7 +100,7 @@ public/assets/        Logo and training photography
 - `POST /api/events/[slug]/register` — validate event registration requests and confirm the event exists and is open.
 - `POST /api/auth/login` — auth preview with validation.
 - `POST /api/auth/register` — account preview with validation and terms acceptance.
-- `POST /api/verify` — certificate verification preview.
+- `/api/verify/search` and `/api/verify/[token]` — public certificate search and verification using the configured KSA registry database.
 - `POST /api/gallery/admin/login` — verify the gallery admin password and start a signed session.
 - `POST /api/gallery/admin/logout` — clear the gallery admin cookie.
 - `POST /api/gallery/items` — validate and store a new photo.

@@ -149,13 +149,3 @@ export async function subscribeToUpdates(email: string): Promise<FormResult> {
     message: "You are on the preview list. Subscriber storage will be enabled when the backend is connected.",
   };
 }
-
-export async function verifyCertificate(certificateId: string, lastName: string): Promise<FormResult> {
-  // BACKEND: GET /certificates/verify?id=...&lastName=...
-  console.info("[verify] certificate lookup requested", { certificateId, lastName });
-  return {
-    ok: false,
-    message:
-      "Certificate verification is not connected yet. Please contact the academy with the certificate ID and learner name so the team can confirm it manually.",
-  };
-}

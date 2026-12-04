@@ -109,6 +109,7 @@ export const navigation: NavItem[] = [
       },
     ],
   },
+  { label: "Verify certificate", href: "/verify" },
   { label: "Contact", href: "/contact" },
 ];
 

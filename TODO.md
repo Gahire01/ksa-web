@@ -38,7 +38,7 @@ The public multi-page website is implemented, type-checks, builds successfully, 
 - [ ] Confirm instructor names and biographies, or replace them with approved profiles.
 - [ ] Review privacy and terms content with the academy's legal/privacy owner, including the gallery admin cookie disclosure.
 - [ ] Confirm rights, attribution, and learner consent for all photos in `public/assets/` and for photos uploaded through the gallery.
-- [ ] Decide whether certificate lookup uses real records at launch or remains a contact-based service.
+- [ ] Configure `CERTIFICATE_DATABASE_URL` (or `DATABASE_URL`) and `SESSION_SECRET` in deployment so public certificate verification can read the KSA registry.
 - [ ] Check that the logo and all brand claims are approved for public use.
 
 ## Backend integration
@@ -47,7 +47,6 @@ The public multi-page website is implemented, type-checks, builds successfully, 
 - [ ] Connect newsletter signup to the mailing provider with consent, unsubscribe, and retention handling.
 - [ ] Replace auth previews with real learner accounts, email verification, password reset, and httpOnly sessions; connect the student hub.
 - [ ] Connect event registration to a registration/ticketing service; add payment only if required.
-- [ ] Connect certificate verification to the certificate registry.
 - [ ] Replace remaining seed read functions in `lib/api.ts` with database or API calls while preserving return types.
 - [ ] Add error, loading, and empty states appropriate to real network requests.
 - [ ] Remove preview notices from forms once delivery and storage are live.
