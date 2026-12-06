@@ -92,6 +92,7 @@ export const navigation: NavItem[] = [
       {
         title: "Kigali Safety Academy",
         links: [
+          { label: "Our History", href: "/about#history" },
           { label: "About us", href: "/about" },
           { label: "Our approach", href: "/about#approach" },
           { label: "Our instructors", href: "/about#instructors" },
@@ -142,6 +143,7 @@ export const footerGroups: NavGroup[] = [
   {
     title: "About",
     links: [
+      { label: "Our History", href: "/about#history" },
       { label: "About us", href: "/about" },
       { label: "Instructors", href: "/about#instructors" },
       { label: "Academy gallery", href: "/gallery" },

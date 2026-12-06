@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCourses, getGalleryHighlights, getPrograms, getResources, getSiteStats } from "@/lib/api";
 import SectionHead from "@/components/SectionHead";
 import Testimonials from "@/components/Testimonials";
+import CategoryCarousel from "@/components/CategoryCarousel";
 import type { Course, Program } from "@/lib/types";
 
 const categories = [
@@ -118,14 +119,7 @@ export default async function HomePage() {
       </section>
 
       <section className="site-container category-section" aria-label="Courses and durations">
-        <div className="category-grid" role="region" aria-label="Training categories, scroll horizontally for more" tabIndex={0}>
-          {categories.map((category) => (
-            <Link className="category-card" href={category.link} key={category.name} style={{ backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.72),transparent 62%),url(${category.image})` }}>
-              <span className="category-title">{category.name}</span>
-              <span className="category-button">{category.duration}</span>
-            </Link>
-          ))}
-        </div>
+        <CategoryCarousel categories={categories} />
       </section>
 
       <section className="site-container feature-grid" aria-label="Training benefits">

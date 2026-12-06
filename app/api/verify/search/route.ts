@@ -1,53 +1,102 @@
 import { NextResponse } from "next/server";
+
 import {
+  CertificateServiceError,
   consumePublicCertificateSearch,
-  searchPublicCertificates,
-} from "@/lib/certificates";
-import { parsePublicCertificateSearch } from "@/lib/certificates/public-search";
+  isCertificateDatabaseConfigured,
+  searchCertificates,
+} from "@/lib/certificates/db";
+import { selectionSecret } from "@/lib/certificates/env";
+import { limitedCertificateReference, parseCertificateSearch } from "@/lib/certificates/search";
+import { createSearchSelectionToken } from "@/lib/certificates/selection";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 const NO_INDEX_HEADERS = {
   "Cache-Control": "no-store",
   "X-Robots-Tag": "noindex, nofollow, noarchive",
 };
 
-function noIndex(body: unknown, status = 200) {
-  return NextResponse.json(body, { status, headers: NO_INDEX_HEADERS });
+function apiOk(data: unknown, requestId: string) {
+  return NextResponse.json(
+    { ok: true, data, requestId },
+    { headers: { ...NO_INDEX_HEADERS, "X-Request-Id": requestId } },
+  );
 }
 
-function clientIp(request: Request) {
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  return forwardedFor?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip")?.trim() ||
-    "unknown";
+function apiFail(
+  error: string,
+  status: number,
+  requestId: string,
+  extraHeaders: Record<string, string> = {},
+) {
+  return NextResponse.json(
+    { ok: false, error, requestId },
+    { status, headers: { ...NO_INDEX_HEADERS, "X-Request-Id": requestId, ...extraHeaders } },
+  );
+}
+
+function clientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || request.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
 export async function POST(request: Request) {
+  const requestId = crypto.randomUUID();
+
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return noIndex({ ok: false, error: "Enter a certificate number or holder name." }, 400);
+    return apiFail("Enter a certificate number or holder name.", 400, requestId);
   }
 
-  const parsed = parsePublicCertificateSearch(body);
-  if (!parsed.success) return noIndex({ ok: false, error: parsed.error }, 422);
+  const parsed = parseCertificateSearch(body);
+  if (!parsed.ok) return apiFail(parsed.error, 422, requestId);
+
+  if (!isCertificateDatabaseConfigured()) {
+    console.error("[verify] certificate search requested without KSA_DATABASE_URL");
+    return apiFail(
+      "Certificate search is not configured yet. Please contact the academy on +250 794 420 003.",
+      503,
+      requestId,
+    );
+  }
+
+  const secret = selectionSecret();
+  if (secret.length < 32) {
+    console.error("[verify] certificate search requested without SESSION_SECRET");
+    return apiFail(
+      "Certificate search is not configured yet. Please contact the academy on +250 794 420 003.",
+      503,
+      requestId,
+    );
+  }
 
   try {
-    if (!(await consumePublicCertificateSearch(clientIp(request)))) {
-      return noIndex(
-        { ok: false, error: "Too many searches. Please wait a minute and try again." },
-        429,
-      );
+    const allowed = await consumePublicCertificateSearch(clientIp(request));
+    if (!allowed) {
+      return apiFail("Too many searches. Please wait a minute and try again.", 429, requestId, {
+        "Retry-After": "60",
+      });
     }
-    const items = await searchPublicCertificates(parsed.data);
-    return noIndex({ ok: true, data: { items } });
+
+    const rows = await searchCertificates(parsed.type, parsed.query);
+    const items = rows.map((row) => ({
+      selectionToken: createSearchSelectionToken(row.id, secret),
+      traineeName: row.traineeName,
+      courseName: row.courseName,
+      certificateReference: limitedCertificateReference(row.studentNumber),
+    }));
+
+    return apiOk({ items }, requestId);
   } catch (error) {
-    console.error("[verify] certificate search failed", error);
-    return noIndex(
-      { ok: false, error: "Certificate search is temporarily unavailable." },
-      503,
-    );
+    console.error("[verify] certificate search failed", requestId, error);
+    const message =
+      error instanceof CertificateServiceError && !error.configured
+        ? "Certificate search is not configured yet. Please contact the academy on +250 794 420 003."
+        : "Certificate search is temporarily unavailable. Please try again.";
+    return apiFail(message, 503, requestId);
   }
 }

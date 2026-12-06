@@ -1,12 +1,10 @@
-type NativeDetector = {
-  detect(video: HTMLVideoElement): Promise<Array<{ rawValue: string }>>;
-};
-
+type NativeDetector = { detect(video: HTMLVideoElement): Promise<Array<{ rawValue: string }>> };
 type NativeConstructor = {
-  new(options: { formats: string[] }): NativeDetector;
+  new (options: { formats: string[] }): NativeDetector;
   getSupportedFormats(): Promise<string[]>;
 };
 
+/** Own every track, including streams returned after cancellation or unmount. */
 export async function startCertificateCamera(
   video: HTMLVideoElement,
   signal: AbortSignal,
@@ -24,11 +22,12 @@ export async function startCertificateCamera(
     video.srcObject = null;
   };
   signal.addEventListener("abort", stop, { once: true });
-
   try {
     if (signal.aborted) return;
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-      throw new Error("Camera scanning requires HTTPS and a supported browser. You can still verify by number or name.");
+      throw new Error(
+        "Camera scanning requires HTTPS and a supported browser. You can still verify by number or name.",
+      );
     }
     stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: "environment" } },
@@ -45,7 +44,6 @@ export async function startCertificateCamera(
       return;
     }
     onReady();
-
     const fallback = async () => {
       const { BrowserQRCodeReader } = await import("@zxing/browser");
       if (signal.aborted) return;
@@ -53,32 +51,30 @@ export async function startCertificateCamera(
         delayBetweenScanAttempts: 200,
         delayBetweenScanSuccess: 500,
       });
-      controls = await reader.decodeFromStream(stream!, video, (decoded, _error, activeControls) => {
+      const result = await reader.decodeFromStream(stream!, video, (decoded, _error, activeControls) => {
         if (signal.aborted) {
           activeControls.stop();
           return;
         }
         if (decoded) onValue(decoded.getText());
       });
+      controls = result;
       if (signal.aborted) stop();
     };
-
-    const BarcodeDetector = (window as Window & { BarcodeDetector?: NativeConstructor }).BarcodeDetector;
+    const Native = (window as Window & { BarcodeDetector?: NativeConstructor }).BarcodeDetector;
     let detector: NativeDetector | undefined;
     try {
-      if (BarcodeDetector && (await BarcodeDetector.getSupportedFormats()).includes("qr_code")) {
-        detector = new BarcodeDetector({ formats: ["qr_code"] });
+      if (Native && (await Native.getSupportedFormats()).includes("qr_code")) {
+        detector = new Native({ formats: ["qr_code"] });
       }
     } catch {
-      detector = undefined;
+      /* Use ZXing. */
     }
-
     if (signal.aborted) return;
     if (!detector) {
       await fallback();
       return;
     }
-
     const tick = async () => {
       if (signal.aborted) return;
       try {
@@ -106,7 +102,7 @@ export async function startCertificateCamera(
   }
 }
 
-export function cameraErrorMessage(error: unknown) {
+export function cameraErrorMessage(error: unknown): string {
   const name = error instanceof Error ? error.name : "";
   if (name === "NotAllowedError" || name === "SecurityError") {
     return "Camera permission was denied. Allow camera access in your browser settings, then retry, or use number/name verification.";

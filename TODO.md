@@ -38,7 +38,7 @@ The public multi-page website is implemented, type-checks, builds successfully, 
 - [ ] Confirm instructor names and biographies, or replace them with approved profiles.
 - [ ] Review privacy and terms content with the academy's legal/privacy owner, including the gallery admin cookie disclosure.
 - [ ] Confirm rights, attribution, and learner consent for all photos in `public/assets/` and for photos uploaded through the gallery.
-- [ ] Configure `CERTIFICATE_DATABASE_URL` (or `DATABASE_URL`) and `SESSION_SECRET` in deployment so public certificate verification can read the KSA registry.
+- [ ] Configure `KSA_DATABASE_URL` and `SESSION_SECRET` in deployment so public certificate verification can read the KSA registry.
 - [ ] Check that the logo and all brand claims are approved for public use.
 
 ## Backend integration

@@ -50,6 +50,73 @@ export default async function AboutPage() {
       />
       <Breadcrumbs items={[{ label: "About" }]} />
 
+      <section className="site-container page-section about-history" id="history" aria-labelledby="history-title">
+        <div className="history-layout">
+          <div className="history-story">
+            <span className="eyebrow">SINCE 2018</span>
+            <h2 id="history-title">Our History</h2>
+            <p className="history-subtitle">The Beginning of a Vision to Improve Workplace Safety and Health in Rwanda</p>
+            <p>Kigali Safety Academy (KSA) is a Rwandan occupational safety and health training institution established with a vision of promoting safer workplaces, developing competent safety professionals, and supporting organisations in strengthening their workplace safety and health practices.</p>
+            <p>The Academy traces its roots to Global Construction Safety, established on 13 July 2018. Building on this foundation, Kigali Safety Academy Ltd was officially registered with the Rwanda Development Board (RDB) on 13 May 2020.</p>
+            <p>At the time of its registration, KSA pioneered the formal establishment of an institution dedicated to providing occupational safety and health training in Rwanda. It was the first institution registered with RDB specifically to provide occupational safety and health training, marking an important milestone in the development of professional safety training in the country.</p>
+
+            <h3>Why Kigali Safety Academy Was Established</h3>
+            <p>The establishment of Kigali Safety Academy was inspired by the growing need for competent occupational safety and health professionals and the challenges surrounding workplace inspections, occupational accidents, and the practical implementation of workplace safety requirements.</p>
+            <p>Recognising the gap between workplace safety requirements and their effective implementation, the Academy took the initiative to make professional safety knowledge and practical skills more accessible. Its purpose was not only to provide training but also to contribute to the development of a workforce capable of identifying workplace hazards, preventing occupational accidents, and supporting employers in fulfilling their safety and health responsibilities.</p>
+            <p>Since its establishment, KSA has worked to assist employers and organisations across Rwanda in accessing qualified safety professionals through professional training, skills development, and workplace safety and health support.</p>
+
+            <h3>Leadership and Founder&apos;s Vision</h3>
+            <p>Kigali Safety Academy was founded by Fredson Niyoniringiye, an occupational safety and health professional whose career in the Health and Safety (HSE) field began in 2014.</p>
+            <p>His professional experience, combined with his interest in addressing workplace safety challenges, inspired him to establish an institution that would share practical knowledge, develop competent professionals, and make a meaningful contribution to improving workplace safety and health in Rwanda.</p>
+            <p>Fredson has a professional background in occupational safety and health, supported by a Bachelor&apos;s Degree in Law and ongoing Master&apos;s studies in Public International Law. His multidisciplinary background brings together workplace safety, legal knowledge, regulatory compliance, and professional development.</p>
+            <p>Through his leadership, the Academy has continued to promote practical safety training, professional competence, workplace inspections, accident prevention, and responsible safety management.</p>
+
+            <h3>Our Growth and Continuing Contribution</h3>
+            <p>Since 2020, Kigali Safety Academy has continued to grow its training programmes and professional services, reaching individuals and organisations from different sectors of the economy.</p>
+            <p>Its areas of engagement include construction, infrastructure, manufacturing, hospitality, transport, and other industries where effective occupational safety and health management is essential.</p>
+            <p>Beyond training, KSA provides workplace safety and health consultancy, construction project safety management, facility safety support, safety assessments, and other professional services aimed at helping organisations create and maintain safer working environments.</p>
+            <p>With more than 500 individuals trained since its establishment, the Academy remains committed to expanding access to occupational safety and health knowledge and developing competent safety practitioners.</p>
+
+            <h3>Looking Ahead</h3>
+            <p>Today, Kigali Safety Academy continues to build on the vision that inspired its establishment: making workplaces safer through knowledge, practical skills, and professional competence.</p>
+            <p>As a pioneer in occupational safety and health training in Rwanda, KSA remains committed to supporting employers, organisations, and individuals while contributing to the advancement of occupational safety and health standards in Rwanda and the wider East African region.</p>
+            <p className="history-signoff">Kigali Safety Academy – Empowering Safe Workplaces.</p>
+          </div>
+
+          <aside className="history-aside" aria-label="Kigali Safety Academy history highlights">
+            <div className="history-milestones">
+              <span>KEY MILESTONES</span>
+              <h3>A growing safety legacy</h3>
+              <ol>
+                <li>
+                  <strong>2018</strong>
+                  <span>Global Construction Safety established on 13 July.</span>
+                </li>
+                <li>
+                  <strong>2020</strong>
+                  <span>Kigali Safety Academy Ltd registered with the Rwanda Development Board on 13 May.</span>
+                </li>
+                <li>
+                  <strong>500+</strong>
+                  <span>Individuals trained since establishment.</span>
+                </li>
+              </ol>
+            </div>
+            <div className="history-founder">
+              <span className="history-founder-mark" aria-hidden="true">FN</span>
+              <div>
+                <strong>Fredson Niyoniringiye</strong>
+                <span>Founder · HSE professional since 2014</span>
+              </div>
+            </div>
+            <div className="history-tagline">
+              Empowering Safe Workplaces.
+              <span>Kigali Safety Academy</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
       <section className="site-container page-section about-intro">
         <div>
           <span className="eyebrow">WHY WE EXIST</span>

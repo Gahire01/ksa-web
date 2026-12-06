@@ -1,10 +1,29 @@
 import type { Metadata } from "next";
-import { VerificationResultPage } from "@/components/CertificateResult";
+import Link from "next/link";
+
+import { PortalFooter } from "@/components/verify/PortalFooter";
+import { PortalLogo } from "@/components/verify/PortalLogo";
+import { PortalThemeToggle } from "@/components/verify/PortalThemeToggle";
+import { CertificateNotFound, CertificateResult } from "@/components/verify/CertificateResult";
 import {
+  CertificateServiceError,
   getPublicCertificate,
   getPublicCertificateById,
-} from "@/lib/certificates";
-import { readSearchSelectionToken } from "@/lib/certificates/search-selection-token";
+} from "@/lib/certificates/db";
+import { selectionSecret } from "@/lib/certificates/env";
+import { readSearchSelectionToken } from "@/lib/certificates/selection";
+import type { PublicCertificate } from "@/lib/certificates/types";
+
+/**
+ * /verify/[token] — the link that goes on the certificate and in the email.
+ *
+ * A server component, not a client fetch: the result is in the initial HTML, so it
+ * works with JavaScript disabled and the token never has to be replayed to an API.
+ *
+ * `force-dynamic` because the token is in the URL and the answer can change — a
+ * certificate must not be cached as valid and then show a later revocation to an
+ * employer who reloads from cache.
+ */
 
 export const dynamic = "force-dynamic";
 
@@ -14,47 +33,101 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+type RouteSearchParams = { selection?: string | string[] };
+
 export default async function VerifyTokenPage({
   params,
   searchParams,
 }: {
   params: Promise<{ token: string }>;
-  searchParams: Promise<{ selection?: string | string[] }>;
+  searchParams: Promise<RouteSearchParams>;
 }) {
   const { token } = await params;
   const fromSearch = token === "result";
   const { selection } = fromSearch ? await searchParams : {};
-  const selectedId =
-    typeof selection === "string"
-      ? readSearchSelectionToken(selection, process.env.SESSION_SECRET ?? "")
-      : null;
 
-  const certificate = fromSearch
-    ? selectedId
-      ? await getPublicCertificateById(selectedId)
-      : null
-    : await getPublicCertificate(token);
+  let certificate: PublicCertificate | null = null;
+  let serviceError: string | null = null;
+  let expiredSelection = false;
 
-  if (fromSearch && !selectedId) {
-    return (
-      <main className="verification-result-shell">
-        <div className="site-container certificate-verification verification-result-page">
-          <header className="verification-heading">
-            <h1>Certificate verification</h1>
-            <p>The academy&apos;s record for this certificate is below. No sign-in is needed.</p>
-          </header>
-          <section className="verification-result-card is-revoked">
-            <span className="verification-status-icon" aria-hidden="true">×</span>
-            <div>
-              <h2>Search link expired</h2>
-              <p>Search for the holder or certificate number again to open a fresh verification result.</p>
-            </div>
-          </section>
-          <div className="verification-back"><a href="/verify">Search another certificate</a></div>
-        </div>
-      </main>
-    );
+  if (fromSearch) {
+    const secret = selectionSecret();
+    const selectedId =
+      typeof selection === "string" && secret
+        ? readSearchSelectionToken(selection, secret)
+        : null;
+    if (!selectedId) {
+      expiredSelection = true;
+    } else {
+      try {
+        certificate = await getPublicCertificateById(selectedId);
+      } catch (error) {
+        serviceError = serviceErrorMessage(error);
+      }
+    }
+  } else {
+    try {
+      certificate = await getPublicCertificate(token);
+    } catch (error) {
+      serviceError = serviceErrorMessage(error);
+    }
   }
 
-  return <VerificationResultPage certificate={certificate} />;
+  return (
+    <div className="min-h-dvh bg-paper">
+      <header className="border-b border-line bg-card">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-4">
+          <PortalLogo href="/verify" />
+          <PortalThemeToggle />
+        </div>
+      </header>
+
+      <main tabIndex={-1} className="mx-auto max-w-3xl space-y-5 px-4 py-10 outline-none">
+        <div className="space-y-1 text-center">
+          <h1 className="font-display text-3xl font-semibold text-ink">
+            Certificate verification
+          </h1>
+          <p className="mx-auto max-w-lg text-sm text-ink-2">
+            The academy&apos;s record for this certificate is below. No sign-in is needed.
+          </p>
+        </div>
+
+        {certificate ? <CertificateResult cert={certificate} /> : null}
+
+        {expiredSelection ? (
+          <CertificateNotFound
+            title="Search link expired"
+            message="Search for the holder or certificate number again to open a fresh verification result."
+          />
+        ) : null}
+
+        {serviceError ? (
+          <CertificateNotFound title="Verification temporarily unavailable" message={serviceError} />
+        ) : null}
+
+        {!certificate && !expiredSelection && !serviceError ? <CertificateNotFound /> : null}
+
+        <div className="flex justify-center">
+          <Link
+            href="/verify"
+            className="rounded-lg border border-line bg-card px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-paper focus-visible:outline-2 focus-visible:outline-green"
+          >
+            Search another certificate
+          </Link>
+        </div>
+      </main>
+
+      <PortalFooter note="Public certificate verification" />
+    </div>
+  );
+}
+
+function serviceErrorMessage(error: unknown): string {
+  if (error instanceof CertificateServiceError) {
+    return error.configured
+      ? "The academy certificate database is temporarily unavailable. Please try again in a moment or contact the academy."
+      : "Certificate verification has not been connected to the academy database yet. Please contact the academy on +250 794 420 003.";
+  }
+  console.error("[verify] result lookup failed", error);
+  return "The academy certificate database is temporarily unavailable. Please try again in a moment or contact the academy.";
 }

@@ -3,6 +3,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import CookieNotice from "@/components/CookieNotice";
 import SiteMotion from "@/components/SiteMotion";
+import ChromeGate from "@/components/ChromeGate";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -79,11 +80,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body id="top">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <a className="skip-link" href="#main-content">Skip to main content</a>
-        <SiteHeader />
+        <ChromeGate>
+          <SiteHeader />
+        </ChromeGate>
         <div id="main-content" tabIndex={-1}>{children}</div>
-        <SiteFooter />
-        <CookieNotice />
-        <SiteMotion />
+        <ChromeGate>
+          <SiteFooter />
+          <CookieNotice />
+          <SiteMotion />
+        </ChromeGate>
       </body>
     </html>
   );

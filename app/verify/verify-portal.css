@@ -1,0 +1,115 @@
+/* KSA certificate portal theme, scoped to /verify so the marketing site is untouched. */
+.verify-portal {
+  --ksa-navy: #0f2340;
+  --ksa-navy-2: #1b3a63;
+  --ksa-orange: #e85d25;
+  --ksa-orange-d: #b7430f;
+  --ksa-orange-strong: #e85d25;
+  --ksa-orange-stronger: #b7430f;
+  --ksa-paper: #f4f2ec;
+  --ksa-card: #ffffff;
+  --ksa-line: #e3e0d6;
+  --ksa-input: #d9d5c8;
+  --ksa-button-hover: #f4f2ec;
+  --ksa-ink: #151515;
+  --ksa-ink-2: #5b5b55;
+  --ksa-ink-3: #8a8a82;
+  --ksa-green: #1f7a4d;
+  --ksa-green-bg: #e6f3ea;
+  --ksa-amber: #b7791f;
+  --ksa-amber-bg: #fbf0dc;
+  --ksa-red: #b23a2e;
+  --ksa-red-bg: #fbe9e6;
+  --ksa-background: #f4f2ec;
+  --ksa-foreground: #151515;
+  --ksa-card-foreground: #151515;
+  --ksa-popover: #ffffff;
+  --ksa-popover-foreground: #151515;
+  --ksa-primary: #e85d25;
+  --ksa-primary-foreground: #ffffff;
+  --ksa-secondary: #eceadf;
+  --ksa-secondary-foreground: #0f2340;
+  --ksa-muted: #eeece4;
+  --ksa-muted-foreground: #5b5b55;
+  --ksa-accent: #fbe7dc;
+  --ksa-accent-foreground: #b7430f;
+  --ksa-destructive: #b23a2e;
+  --ksa-destructive-foreground: #ffffff;
+  --ksa-ring: #e85d25;
+  min-height: 100dvh;
+  background: var(--ksa-paper);
+  color: var(--ksa-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+  text-transform: none;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-text-size-adjust: 100%;
+}
+
+.verify-portal *,
+.verify-portal *::before,
+.verify-portal *::after {
+  box-sizing: border-box;
+  border-color: var(--ksa-line);
+}
+
+.verify-portal h1,
+.verify-portal h2,
+.verify-portal h3,
+.verify-portal h4,
+.verify-portal h5,
+.verify-portal h6 {
+  font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.verify-portal .font-mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+.verify-portal :focus-visible {
+  outline: 2px solid var(--ksa-orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.verify-portal ::selection {
+  background: color-mix(in srgb, var(--ksa-orange) 24%, transparent);
+}
+
+.verify-portal.dark {
+  --ksa-orange: #f07038;
+  --ksa-orange-d: #ff9160;
+  --ksa-orange-strong: #c94a18;
+  --ksa-orange-stronger: #a83a10;
+  --ksa-paper: #101823;
+  --ksa-card: #182231;
+  --ksa-line: #27344a;
+  --ksa-input: #33415a;
+  --ksa-button-hover: #1d2837;
+  --ksa-ink: #e9ebef;
+  --ksa-ink-2: #9aa7b8;
+  --ksa-ink-3: #5a6778;
+  --ksa-green: #4ade9a;
+  --ksa-green-bg: #11312a;
+  --ksa-amber: #f0b95c;
+  --ksa-amber-bg: #372c16;
+  --ksa-red: #f38b80;
+  --ksa-red-bg: #3a1d1c;
+  --ksa-background: #101823;
+  --ksa-foreground: #e9ebef;
+  --ksa-card-foreground: #e9ebef;
+  --ksa-popover: #182231;
+  --ksa-popover-foreground: #e9ebef;
+  --ksa-primary: #f07038;
+  --ksa-primary-foreground: #ffffff;
+  --ksa-secondary: #202d40;
+  --ksa-secondary-foreground: #dbe2ec;
+  --ksa-muted: #1d2837;
+  --ksa-muted-foreground: #9aa7b8;
+  --ksa-accent: #2c2a2e;
+  --ksa-accent-foreground: #ffb08a;
+  --ksa-destructive: #b8342a;
+  --ksa-destructive-foreground: #ffffff;
+  --ksa-ring: #f07038;
+}
