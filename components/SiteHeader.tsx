@@ -69,19 +69,22 @@ export default function SiteHeader() {
             })}
           </div>
         </div>
+        <button
+          className="mobile-toggle"
+          type="button"
+          aria-expanded={mobileOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMobileOpen(!mobileOpen)}
+        >
+          <span className="sr-only">{mobileOpen ? "Close menu" : "Open menu"}</span>
+          <span className={`hamburger ${mobileOpen ? "is-open" : ""}`} aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span className="mobile-toggle-label" aria-hidden="true">{mobileOpen ? "Close" : "Menu"}</span>
+        </button>
       </div>
       <div className="header-row-2-wrapper">
         <div className="header-row-2 site-container">
-          <button
-            className="mobile-toggle"
-            type="button"
-            aria-expanded={mobileOpen}
-            aria-controls="primary-navigation"
-            onClick={() => setMobileOpen(!mobileOpen)}
-          >
-            <span className="sr-only">{mobileOpen ? "Close menu" : "Open menu"}</span>
-            <span className="hamburger" aria-hidden="true">{mobileOpen ? "×" : "☰"}</span>
-          </button>
           <nav id="primary-navigation" className={`primary-navigation ${mobileOpen ? "is-open" : ""}`} aria-label="Primary navigation">
             {navigation.map((item) => {
               const isOpen = openMenu === item.label;
@@ -127,6 +130,13 @@ export default function SiteHeader() {
           </nav>
         </div>
       </div>
+      <button
+        type="button"
+        className={`nav-scrim ${mobileOpen ? "is-visible" : ""}`}
+        onClick={closeAll}
+        aria-label="Close navigation menu"
+        tabIndex={mobileOpen ? 0 : -1}
+      />
     </header>
   );
 }
