@@ -94,7 +94,7 @@ export default function ContactForm({
           <span>I agree that Kigali Safety Academy may use these details to respond to my inquiry.</span>
         </label>
         <button type="submit" className="form-submit" disabled={pending}>{pending ? "Sending…" : submitLabel}</button>
-        <p className="auth-note">Prefer email? Reach us at <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>. This form is backend-ready; delivery will be enabled when the service is connected.</p>
+        <p className="auth-note">Prefer email? Reach us at <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>. We usually reply during academy hours.</p>
         {status ? <p className={`form-status is-${status.type}`} role={status.type === "error" ? "alert" : "status"}>{status.message}</p> : null}
       </form>
     </div>

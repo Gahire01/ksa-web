@@ -1,3 +1,4 @@
+import { sendContactEmails, sendNewsletterWelcome } from "@/lib/email";
 import { courses, courseCategories, officialCourses } from "@/lib/data/courses";
 import { programs } from "@/lib/data/programs";
 import { resources } from "@/lib/data/resources";
@@ -110,13 +111,9 @@ export async function getCourseCategories() {
 export { officialCourses };
 
 /* ------------------------------------------------------------------ */
-/* Form submission stubs                                              */
+/* Form submission                                                     */
 /* These are called only from route handlers under app/api.           */
-/* Replace the preview response with the real service when ready.     */
 /* ------------------------------------------------------------------ */
-
-export const FORM_PREVIEW_NOTICE =
-  "This preview is validated locally. Delivery and storage will be enabled when the backend is connected.";
 
 export interface ContactMessageInput {
   name: string;
@@ -127,25 +124,9 @@ export interface ContactMessageInput {
 }
 
 export async function submitContactMessage(input: ContactMessageInput): Promise<FormResult> {
-  // BACKEND: POST to the contact service / CRM and send a confirmation email.
-  // Example: await fetch(`${process.env.API_BASE_URL}/contact`, { method: "POST", ... })
-  console.info("[contact] message validated", {
-    name: input.name,
-    email: input.email,
-    topic: input.topic,
-    length: input.message.length,
-  });
-  return {
-    ok: true,
-    message: `Thanks, ${input.name.split(" ")[0] || "there"}. Your message has been validated. The academy team can reply at ${input.email} once message delivery is connected. For an immediate response, email ${siteConfig.email}.`,
-  };
+  return sendContactEmails(input);
 }
 
 export async function subscribeToUpdates(email: string): Promise<FormResult> {
-  // BACKEND: POST to the newsletter service.
-  console.info("[newsletter] subscriber validated", { email });
-  return {
-    ok: true,
-    message: "You are on the preview list. Subscriber storage will be enabled when the backend is connected.",
-  };
+  return sendNewsletterWelcome(email);
 }
