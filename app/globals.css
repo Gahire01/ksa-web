@@ -992,3 +992,14 @@ a[href^="mailto:"]{text-transform:none}
   .primary-navigation.is-open,.mega-menu{animation:none!important}
   .motion-reveal{opacity:1!important}
 }
+
+.ksa-stories{text-transform:none}
+.ksa-story-swap{animation:ksa-story-swap .45s cubic-bezier(.2,.8,.2,1) both}
+.ksa-story-backdrop{animation:ksa-story-fade .2s ease both}
+.ksa-story-modal{animation:ksa-story-modal-in .26s cubic-bezier(.2,.8,.2,1) both}
+.ksa-story-spinner{width:16px;height:16px;flex:0 0 auto;border:2px solid rgba(255,255,255,.38);border-top-color:#fff;border-radius:50%;animation:ksa-story-spin .7s linear infinite}
+@keyframes ksa-story-spin{to{transform:rotate(360deg)}}
+@keyframes ksa-story-fade{from{opacity:0}to{opacity:1}}
+@keyframes ksa-story-modal-in{from{opacity:0;transform:translateY(14px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes ksa-story-swap{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ksa-story-swap,.ksa-story-backdrop,.ksa-story-modal,.ksa-story-spinner{animation:none!important}}
