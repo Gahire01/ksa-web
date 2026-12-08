@@ -14,7 +14,7 @@ export const siteConfig = {
   ],
   address: "1 KN 78 Street, Norrsken House, Kigali, Rwanda",
   founder: "Niyoniringiye Fredson",
-  hours: "Monday–Friday, 08:00–17:00 CAT",
+  hours: "Monday–Sunday, 08:00–17:00 CAT",
   founded: "2020",
   learnersTrained: "500+",
   socials: [

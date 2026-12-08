@@ -9,6 +9,7 @@ import {
 import { selectionSecret } from "@/lib/certificates/env";
 import { limitedCertificateReference, parseCertificateSearch } from "@/lib/certificates/search";
 import { createSearchSelectionToken } from "@/lib/certificates/selection";
+import { searchCertificatesUpstream } from "@/lib/certificates/upstream";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -55,17 +56,9 @@ export async function POST(request: Request) {
   const parsed = parseCertificateSearch(body);
   if (!parsed.ok) return apiFail(parsed.error, 422, requestId);
 
-  if (!isCertificateDatabaseConfigured()) {
-    console.error("[verify] certificate search requested without KSA_DATABASE_URL");
-    return apiFail(
-      "Certificate search is not configured yet. Please contact the academy on +250 794 420 003.",
-      503,
-      requestId,
-    );
-  }
-
+  const databaseConfigured = isCertificateDatabaseConfigured();
   const secret = selectionSecret();
-  if (secret.length < 32) {
+  if (databaseConfigured && secret.length < 32) {
     console.error("[verify] certificate search requested without SESSION_SECRET");
     return apiFail(
       "Certificate search is not configured yet. Please contact the academy on +250 794 420 003.",
@@ -80,6 +73,11 @@ export async function POST(request: Request) {
       return apiFail("Too many searches. Please wait a minute and try again.", 429, requestId, {
         "Retry-After": "60",
       });
+    }
+
+    if (!databaseConfigured) {
+      const items = await searchCertificatesUpstream(parsed.type, parsed.query);
+      return apiOk({ items }, requestId);
     }
 
     const rows = await searchCertificates(parsed.type, parsed.query);

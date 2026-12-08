@@ -72,6 +72,6 @@ export const faqs: FaqItem[] = [
     group: "General",
     question: "Where are you located?",
     answer:
-      "Kigali Safety Academy is based in Kacyiru, Gasabo District, Kigali. Office hours are Monday to Friday, 08:00–17:00 CAT. Please contact us before visiting so that the right team member is available.",
+      "Kigali Safety Academy is based in Kacyiru, Gasabo District, Kigali. Office hours are Monday to Sunday, 08:00–17:00 CAT. Please contact us before visiting so that the right team member is available.",
   },
 ];

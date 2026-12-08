@@ -6,9 +6,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRightIcon, FileTextIcon, SearchIcon } from "lucide-react";
 
-import { PortalFooter } from "@/components/verify/PortalFooter";
-import { PortalLogo } from "@/components/verify/PortalLogo";
-import { PortalThemeToggle } from "@/components/verify/PortalThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -159,12 +156,6 @@ export default function VerifyCertificatePage() {
       <React.Suspense fallback={null}>
         <VerificationTokenRedirect onToken={setDraft} />
       </React.Suspense>
-      <header className="border-b border-line bg-card">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-4">
-          <PortalLogo href="/verify" />
-          <PortalThemeToggle />
-        </div>
-      </header>
 
       <main tabIndex={-1} className="mx-auto max-w-3xl space-y-6 px-4 py-8 outline-none sm:py-10">
         <div className="space-y-1 text-center">
@@ -342,8 +333,6 @@ export default function VerifyCertificatePage() {
           }}
         />
       </main>
-
-      <PortalFooter note="Public certificate verification" />
     </div>
   );
 }

@@ -60,8 +60,9 @@ The production server listens on port 3000. `npm run typecheck` runs TypeScript 
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public site URL for canonical links, Open Graph, sitemap, and robots. Defaults to `https://kigalisafetyacademy.com`. |
 | `DATABASE_URL` | Neon/PostgreSQL connection string. Required for gallery persistence and the admin area. |
-| `KSA_DATABASE_URL` | Required for `/verify`. Neon/PostgreSQL connection string for the KSA certificate registry, which must contain the `Certificate`, `Trainee`, `Course` and `TrainingSchedule` tables. Keep it separate from the gallery database. |
-| `SESSION_SECRET` | Random secret of at least 32 characters used to protect short-lived public certificate-search selections and rate limits. |
+| `KSA_DATABASE_URL` | Optional Neon/PostgreSQL connection string for the KSA certificate registry, which must contain the `Certificate`, `Trainee`, `Course` and `TrainingSchedule` tables. When omitted, `/verify` uses the read-only public verification API below. Keep it separate from the gallery database. |
+| `KSA_VERIFY_API_ORIGIN` | Optional origin for the read-only KSA verification API fallback. Defaults to `https://ksa-rw.vercel.app`. |
+| `SESSION_SECRET` | Random secret of at least 32 characters used to protect short-lived certificate-search selections when reading the KSA registry directly. |
 | `GALLERY_ADMIN_PASSWORD` | Password for `/admin/gallery`. Use a long, unique value. |
 | `GALLERY_SESSION_SECRET` | Random secret used to sign the gallery admin session cookie. Keep it separate from the password. |
 | `CONTACT_TO_EMAIL` | Optional future destination for contact-form delivery. The form is still backend-ready. |
@@ -121,7 +122,8 @@ public/assets/        Logo and locally stored training photographs
 - Server components read seed content through `lib/api.ts` and gallery content through `lib/gallery.ts`.
 - Interactive pieces (menus, filters, forms, lightbox, admin tools, dismissible notices) are the only client components.
 - Forms post JSON to `/api/contact`, `/api/newsletter`, and `/api/auth/*`.
-- Certificate verification runs through this site's `/verify` pages and `/api/verify/search`, querying the configured KSA registry database directly. It does not call the old portal's API.
+- Certificate verification runs through this site's `/verify` pages and `/api/verify/search`. It queries the KSA registry directly when `KSA_DATABASE_URL` is set; otherwise it uses the academy's read-only public verification API. It never calls the old portal's private API with credentials.
+- Both verification paths are read-only: the site only runs `SELECT` queries against the certificate registry and rate-limits searches in memory. Use a database role with `SELECT`-only permission when `KSA_DATABASE_URL` is configured.
 - Other route handlers validate input and return a clearly labelled preview response where an external service is not connected yet.
 - Gallery endpoints: `POST /api/gallery/admin/login`, `POST /api/gallery/admin/logout`, `POST /api/gallery/items`, `PATCH|DELETE /api/gallery/items/[id]`, and `GET /api/gallery/items/[id]/image`.
 
@@ -129,10 +131,10 @@ public/assets/        Logo and locally stored training photographs
 
 The site builds with `npm run build` and runs on Vercel, a Node host, or a container.
 
-- Vercel: import the repository and set `NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `KSA_DATABASE_URL`, `SESSION_SECRET`, `GALLERY_ADMIN_PASSWORD`, `GALLERY_SESSION_SECRET`, and optionally `CONTACT_TO_EMAIL` in the project environment.
+- Vercel: import the repository and set `NEXT_PUBLIC_SITE_URL`, `DATABASE_URL`, `GALLERY_ADMIN_PASSWORD`, `GALLERY_SESSION_SECRET`, and optionally `KSA_DATABASE_URL` (direct registry), `KSA_VERIFY_API_ORIGIN`, `SESSION_SECRET`, and `CONTACT_TO_EMAIL` in the project environment.
 - Node host: run `npm ci && npm run build && npm run start` behind HTTPS. The start script listens on `0.0.0.0:3000`.
 - The gallery requires a reachable PostgreSQL database and the Node.js runtime. The schema is created automatically.
-- Certificate verification needs `KSA_DATABASE_URL` pointed at the KSA portal database containing the `Certificate`, `Trainee`, `Course` and `TrainingSchedule` tables.
+- Certificate verification works without `KSA_DATABASE_URL` via the read-only KSA portal API. To query the registry directly instead, set `KSA_DATABASE_URL` to a connection for the KSA portal database containing the `Certificate`, `Trainee`, `Course` and `TrainingSchedule` tables.
 - Use HTTPS in production so the admin session cookie is sent. Access the admin only over the production domain after deployment.
 - `npm audit` is currently clean. Dependencies are pinned so the production build is reproducible.
 - Set up database backups and monitor Neon storage as gallery uploads accumulate.

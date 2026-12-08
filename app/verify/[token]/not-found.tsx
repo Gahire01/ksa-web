@@ -1,20 +1,10 @@
 import Link from "next/link";
 
 import { CertificateNotFound } from "@/components/verify/CertificateResult";
-import { PortalFooter } from "@/components/verify/PortalFooter";
-import { PortalLogo } from "@/components/verify/PortalLogo";
-import { PortalThemeToggle } from "@/components/verify/PortalThemeToggle";
 
 export default function VerificationNotFound() {
   return (
     <div className="min-h-dvh bg-paper">
-      <header className="border-b border-line bg-card">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-4">
-          <PortalLogo href="/verify" />
-          <PortalThemeToggle />
-        </div>
-      </header>
-
       <main tabIndex={-1} className="mx-auto max-w-3xl space-y-5 px-4 py-10 outline-none">
         <div className="space-y-1 text-center">
           <h1 className="font-display text-3xl font-semibold text-ink">Certificate verification</h1>
@@ -34,8 +24,6 @@ export default function VerificationNotFound() {
           </Link>
         </div>
       </main>
-
-      <PortalFooter note="Public certificate verification" />
     </div>
   );
 }

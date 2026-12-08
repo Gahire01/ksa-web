@@ -1,4 +1,4 @@
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import type { PublicCertificate } from "@/lib/certificates/types";
 import { certificateDatabaseUrl, selectionSecret } from "@/lib/certificates/env";
@@ -68,10 +68,6 @@ interface CertificateSearchRow {
   studentNumber: number;
   traineeName: string;
   courseName: string;
-}
-
-interface RateLimitRow {
-  requestCount: number;
 }
 
 function toIso(value: string | Date | null): string | null {
@@ -193,68 +189,32 @@ export async function searchCertificates(
 }
 
 const WINDOW_MS = 60_000;
-const RETENTION_MS = 24 * 60 * 60 * 1_000;
 const MAX_SEARCHES_PER_WINDOW = 8;
 
 /**
- * Counts public searches in a shared database bucket so limits apply across
- * serverless instances. Only a keyed fingerprint of the client IP is stored.
- * Falls back to a per-instance counter if the rate-limit table is unavailable.
+ * Rate limit public searches in memory. The certificate database is read-only:
+ * verification never creates, updates, or deletes certificate rows. A shared
+ * database-backed limit can be added later with a dedicated write-only table.
  */
 export async function consumePublicCertificateSearch(ipAddress: string): Promise<boolean> {
   const secret = selectionSecret();
-  if (!secret || secret.length < 32) return true;
+  const key =
+    secret.length >= 32
+      ? createHmac("sha256", secret).update(ipAddress).digest("hex")
+      : createHash("sha256").update(ipAddress).digest("hex");
 
-  const key = createHmac("sha256", secret).update(ipAddress).digest("hex");
-
-  try {
-    const sql = getSql();
-    const now = Date.now();
-    const windowCutoff = new Date(now - WINDOW_MS).toISOString();
-    const retentionCutoff = new Date(now - RETENTION_MS).toISOString();
-    const nowIso = new Date(now).toISOString();
-
-    await sql`
-      DELETE FROM "PublicCertificateSearchRateLimit"
-      WHERE "windowStartedAt" < ${retentionCutoff}
-    `;
-
-    const rows = (await sql`
-      INSERT INTO "PublicCertificateSearchRateLimit"
-        ("id", "windowStartedAt", "requestCount")
-      VALUES (${key}, ${nowIso}, 1)
-      ON CONFLICT ("id") DO UPDATE SET
-        "windowStartedAt" = CASE
-          WHEN "PublicCertificateSearchRateLimit"."windowStartedAt" <= ${windowCutoff}
-            THEN ${nowIso}
-          ELSE "PublicCertificateSearchRateLimit"."windowStartedAt"
-        END,
-        "requestCount" = CASE
-          WHEN "PublicCertificateSearchRateLimit"."windowStartedAt" <= ${windowCutoff}
-            THEN 1
-          WHEN "PublicCertificateSearchRateLimit"."requestCount" <= ${MAX_SEARCHES_PER_WINDOW}
-            THEN "PublicCertificateSearchRateLimit"."requestCount" + 1
-          ELSE ${MAX_SEARCHES_PER_WINDOW + 1}
-        END
-      RETURNING "requestCount"
-    `) as RateLimitRow[];
-
-    return (rows[0]?.requestCount ?? MAX_SEARCHES_PER_WINDOW + 1) <= MAX_SEARCHES_PER_WINDOW;
-  } catch (error) {
-    console.error("[verify] shared search rate limit unavailable, using memory fallback", error);
-
-    const now = Date.now();
-    const entry = memoryRateLimit.get(key);
-    if (!entry || now - entry.startedAt > WINDOW_MS) {
-      memoryRateLimit.set(key, { startedAt: now, count: 1 });
-      return true;
-    }
-    entry.count += 1;
-    if (memoryRateLimit.size > 5000) {
-      for (const [entryKey, value] of memoryRateLimit) {
-        if (now - value.startedAt > RETENTION_MS) memoryRateLimit.delete(entryKey);
-      }
-    }
-    return entry.count <= MAX_SEARCHES_PER_WINDOW;
+  const now = Date.now();
+  const entry = memoryRateLimit.get(key);
+  if (!entry || now - entry.startedAt > WINDOW_MS) {
+    memoryRateLimit.set(key, { startedAt: now, count: 1 });
+    return true;
   }
+
+  entry.count += 1;
+  if (memoryRateLimit.size > 5000) {
+    for (const [entryKey, value] of memoryRateLimit) {
+      if (now - value.startedAt > WINDOW_MS) memoryRateLimit.delete(entryKey);
+    }
+  }
+  return entry.count <= MAX_SEARCHES_PER_WINDOW;
 }

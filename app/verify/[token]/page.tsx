@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { PortalFooter } from "@/components/verify/PortalFooter";
-import { PortalLogo } from "@/components/verify/PortalLogo";
-import { PortalThemeToggle } from "@/components/verify/PortalThemeToggle";
 import { CertificateNotFound, CertificateResult } from "@/components/verify/CertificateResult";
 import {
   CertificateServiceError,
   getPublicCertificate,
   getPublicCertificateById,
+  isCertificateDatabaseConfigured,
 } from "@/lib/certificates/db";
 import { selectionSecret } from "@/lib/certificates/env";
 import { readSearchSelectionToken } from "@/lib/certificates/selection";
+import { looksLikeVerificationToken } from "@/lib/certificates/token";
 import type { PublicCertificate } from "@/lib/certificates/types";
+import {
+  getUpstreamCertificateBySelection,
+  getUpstreamCertificateByToken,
+  UpstreamVerificationError,
+} from "@/lib/certificates/upstream";
 
 /**
  * /verify/[token] — the link that goes on the certificate and in the email.
@@ -50,24 +54,41 @@ export default async function VerifyTokenPage({
   let serviceError: string | null = null;
   let expiredSelection = false;
 
+  const databaseConfigured = isCertificateDatabaseConfigured();
+
   if (fromSearch) {
-    const secret = selectionSecret();
-    const selectedId =
-      typeof selection === "string" && secret
-        ? readSearchSelectionToken(selection, secret)
-        : null;
-    if (!selectedId) {
+    if (typeof selection !== "string" || selection.length < 40 || selection.length > 512) {
       expiredSelection = true;
+    } else if (databaseConfigured) {
+      const secret = selectionSecret();
+      const selectedId = secret ? readSearchSelectionToken(selection, secret) : null;
+      if (!selectedId) {
+        expiredSelection = true;
+      } else {
+        try {
+          certificate = await getPublicCertificateById(selectedId);
+        } catch (error) {
+          serviceError = serviceErrorMessage(error);
+        }
+      }
     } else {
       try {
-        certificate = await getPublicCertificateById(selectedId);
+        const result = await getUpstreamCertificateBySelection(selection);
+        if (result.kind === "expired") expiredSelection = true;
+        else if (result.kind === "certificate") certificate = result.certificate;
       } catch (error) {
         serviceError = serviceErrorMessage(error);
       }
     }
-  } else {
+  } else if (databaseConfigured) {
     try {
       certificate = await getPublicCertificate(token);
+    } catch (error) {
+      serviceError = serviceErrorMessage(error);
+    }
+  } else if (looksLikeVerificationToken(token)) {
+    try {
+      certificate = await getUpstreamCertificateByToken(token);
     } catch (error) {
       serviceError = serviceErrorMessage(error);
     }
@@ -75,13 +96,6 @@ export default async function VerifyTokenPage({
 
   return (
     <div className="min-h-dvh bg-paper">
-      <header className="border-b border-line bg-card">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-4">
-          <PortalLogo href="/verify" />
-          <PortalThemeToggle />
-        </div>
-      </header>
-
       <main tabIndex={-1} className="mx-auto max-w-3xl space-y-5 px-4 py-10 outline-none">
         <div className="space-y-1 text-center">
           <h1 className="font-display text-3xl font-semibold text-ink">
@@ -116,13 +130,14 @@ export default async function VerifyTokenPage({
           </Link>
         </div>
       </main>
-
-      <PortalFooter note="Public certificate verification" />
     </div>
   );
 }
 
 function serviceErrorMessage(error: unknown): string {
+  if (error instanceof UpstreamVerificationError) {
+    return "Certificate verification is temporarily unavailable. Please try again in a moment or contact the academy.";
+  }
   if (error instanceof CertificateServiceError) {
     return error.configured
       ? "The academy certificate database is temporarily unavailable. Please try again in a moment or contact the academy."

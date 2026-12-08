@@ -138,7 +138,7 @@ export default async function BusinessPage() {
               {siteConfig.phoneNumbers.map((phone) => (
                 <li key={phone.href}><strong>Phone:</strong> <a href={`tel:${phone.href}`}>{phone.number}</a></li>
               ))}
-              <li><strong>Hours:</strong> Monday–Friday, 08:00–17:00 CAT</li>
+              <li><strong>Hours:</strong> Monday–Sunday, 08:00–17:00 CAT</li>
             </ul>
             <p className="form-note">Prefer to talk first? Call or email and we will arrange a short conversation.</p>
           </div>
